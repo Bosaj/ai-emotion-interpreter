@@ -273,66 +273,92 @@ class CueHypothesisEngine:
 @dataclass(frozen=True)
 class IPIPItem:
     item_id: int
-    factor: str  # "O" | "C" | "E" | "A" | "N"
+    factor: str  # "E" | "A" | "C" | "S" | "I"
     reverse_scored: bool
     prompt: str
 
 
+# Goldberg's 50-item IPIP Big-Five Factor Markers, verbatim, with the official
+# scoring key (https://ipip.ori.org/New_IPIP-50-item-scale.htm). The IPIP is in
+# the public domain. Factor 4 is keyed as Emotional Stability (high = calmer).
+IPIP_50_ITEMS: Tuple[Tuple[str, str, bool], ...] = (
+    ("Am the life of the party.", "E", False),
+    ("Feel little concern for others.", "A", True),
+    ("Am always prepared.", "C", False),
+    ("Get stressed out easily.", "S", True),
+    ("Have a rich vocabulary.", "I", False),
+    ("Don't talk a lot.", "E", True),
+    ("Am interested in people.", "A", False),
+    ("Leave my belongings around.", "C", True),
+    ("Am relaxed most of the time.", "S", False),
+    ("Have difficulty understanding abstract ideas.", "I", True),
+    ("Feel comfortable around people.", "E", False),
+    ("Insult people.", "A", True),
+    ("Pay attention to details.", "C", False),
+    ("Worry about things.", "S", True),
+    ("Have a vivid imagination.", "I", False),
+    ("Keep in the background.", "E", True),
+    ("Sympathize with others' feelings.", "A", False),
+    ("Make a mess of things.", "C", True),
+    ("Seldom feel blue.", "S", False),
+    ("Am not interested in abstract ideas.", "I", True),
+    ("Start conversations.", "E", False),
+    ("Am not interested in other people's problems.", "A", True),
+    ("Get chores done right away.", "C", False),
+    ("Am easily disturbed.", "S", True),
+    ("Have excellent ideas.", "I", False),
+    ("Have little to say.", "E", True),
+    ("Have a soft heart.", "A", False),
+    ("Often forget to put things back in their proper place.", "C", True),
+    ("Get upset easily.", "S", True),
+    ("Do not have a good imagination.", "I", True),
+    ("Talk to a lot of different people at parties.", "E", False),
+    ("Am not really interested in others.", "A", True),
+    ("Like order.", "C", False),
+    ("Change my mood a lot.", "S", True),
+    ("Am quick to understand things.", "I", False),
+    ("Don't like to draw attention to myself.", "E", True),
+    ("Take time out for others.", "A", False),
+    ("Shirk my duties.", "C", True),
+    ("Have frequent mood swings.", "S", True),
+    ("Use difficult words.", "I", False),
+    ("Don't mind being the center of attention.", "E", False),
+    ("Feel others' emotions.", "A", False),
+    ("Follow a schedule.", "C", False),
+    ("Get irritated easily.", "S", True),
+    ("Spend time reflecting on things.", "I", False),
+    ("Am quiet around strangers.", "E", True),
+    ("Make people feel at ease.", "A", False),
+    ("Am exacting in my work.", "C", False),
+    ("Often feel blue.", "S", True),
+    ("Am full of ideas.", "I", False),
+)
+
+
 class IPIPBigFiveQuestionnaire:
     """
-    #4 & #11 (v0.4 UI): Validated IPIP 50-item Big Five inventory (10 items per factor,
-    balanced forward + reverse-keyed) paired with reflective self-coaching prompts.
+    #4 & #11 (v0.4 UI): Goldberg's public-domain 50-item IPIP Big-Five Factor Markers
+    (10 items per factor) with the official keying, paired with a reflective prompt.
+    Averages are raw 1..5 scores; no population norms are applied.
     """
 
-    FACTORS = ("E", "A", "C", "N", "O")
+    FACTORS = ("E", "A", "C", "S", "I")
     FACTOR_NAMES = {
         "E": "Extraversion",
         "A": "Agreeableness",
         "C": "Conscientiousness",
-        "N": "Emotional Stability Reactivity (Neuroticism)",
-        "O": "Intellect / Openness to Experience",
+        "S": "Emotional Stability",
+        "I": "Intellect / Imagination",
     }
+    SOURCE_URL = "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
 
     @classmethod
     def build_50_item_bank(cls) -> List[IPIPItem]:
-        """Builds the canonical 50-item 5x10 IPIP Big Five item schema."""
-        templates = {
-            "E": [
-                (False, "I feel comfortable around people."),
-                (True, "I keep in the background during group discussions."),
-            ],
-            "A": [
-                (False, "I take time out to listen sympathetically to others."),
-                (True, "I feel little concern for others' everyday worries."),
-            ],
-            "C": [
-                (False, "I follow a clear schedule and finish what I plan."),
-                (True, "I often postpone organizing details until later."),
-            ],
-            "N": [
-                (False, "I notice stress triggers in my body early."),
-                (True, "I seldom feel rattled when plans change abruptly."),
-            ],
-            "O": [
-                (False, "I enjoy reflecting on abstract ideas and new perspectives."),
-                (True, "I prefer concrete routines over open-ended brainstorming."),
-            ],
-        }
-        items: List[IPIPItem] = []
-        idx = 1
-        for round_num in range(5):
-            for factor in cls.FACTORS:
-                for rev, text in templates[factor]:
-                    items.append(
-                        IPIPItem(
-                            item_id=idx,
-                            factor=factor,
-                            reverse_scored=rev,
-                            prompt=f"[{idx}] {text} (Facet {round_num + 1})",
-                        )
-                    )
-                    idx += 1
-        return items
+        """Returns the 50 items in their official order with factor and reverse key."""
+        return [
+            IPIPItem(item_id=idx, factor=factor, reverse_scored=rev, prompt=text)
+            for idx, (text, factor, rev) in enumerate(IPIP_50_ITEMS, start=1)
+        ]
 
     @classmethod
     def score_responses(cls, responses: Dict[int, int]) -> Dict[str, object]:
@@ -358,3 +384,103 @@ class IPIPBigFiveQuestionnaire:
                 "How did that trait shape how you experienced today's communication moments?"
             ),
         }
+
+
+# Facial cue estimator for the camera page (web/cues.js is a line-by-line port).
+# Inputs are MediaPipe Face Landmarker blendshape scores (0..1). Each cue mirrors a
+# FACS action unit; the estimates are rough heuristics, not validated detectors.
+CUE_SOURCES: Dict[str, Tuple[str, ...]] = {
+    "au1_inner_brow_raise": ("browInnerUp",),
+    "au4_brow_lower": ("browDownLeft", "browDownRight"),
+    "au6_cheek_raise": ("cheekSquintLeft", "cheekSquintRight"),
+    "au7_lid_tighten": ("eyeSquintLeft", "eyeSquintRight"),
+    "au9_nose_wrinkle": ("noseSneerLeft", "noseSneerRight"),
+    "au10_upper_lip_raise": ("mouthUpperUpLeft", "mouthUpperUpRight"),
+    "au12_smile": ("mouthSmileLeft", "mouthSmileRight"),
+    "au15_lip_corner_down": ("mouthFrownLeft", "mouthFrownRight"),
+    "au24_lip_press": ("mouthPressLeft", "mouthPressRight"),
+    "au43_eyes_closed": ("eyeBlinkLeft", "eyeBlinkRight"),
+    "gaze_down": ("eyeLookDownLeft", "eyeLookDownRight"),
+    "eyes_wide": ("eyeWideLeft", "eyeWideRight"),
+}
+CUE_LEVELS = (("not seen", 0.0), ("slight", 0.15), ("clear", 0.35))
+CUE_CONFIDENCE_CAP = 0.78
+BLINK_CLOSED = 0.5
+
+
+def _clamp01(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+class BlendshapeCueEstimator:
+    """
+    Turns per-frame face blendshapes into rough, uncalibrated estimates of how much a
+    face *looks* pained, sad or tense. Pain follows the Prkachin-Solomon PSPI action
+    units (4, 6/7, 9/10, 43); sadness follows the EMFACS 1+4+15 pattern; tension uses
+    4+7+24. A smile (AU12) damps all three, because a smile also raises AU6/AU7.
+    Facial movement is not a reliable signal of inner feeling (Barrett et al., 2019).
+    """
+
+    @staticmethod
+    def cue_frame(blendshapes: Dict[str, float], baseline: Optional[Dict[str, float]] = None) -> Dict[str, float]:
+        frame: Dict[str, float] = {}
+        for cue, names in CUE_SOURCES.items():
+            val = sum(float(blendshapes.get(n, 0.0)) for n in names) / len(names)
+            if baseline is not None:
+                val = max(0.0, val - baseline.get(cue, 0.0))
+            frame[cue] = round(val, 4)
+        return frame
+
+    @staticmethod
+    def summarize(frames: Sequence[Optional[Dict[str, float]]], window_sec: float) -> Dict[str, float]:
+        """frames: one entry per processed video frame, None when no face was found."""
+        if window_sec <= 0:
+            raise ValueError("window_sec must be positive.")
+        seen = [f for f in frames if f is not None]
+        summary: Dict[str, float] = {"frames": float(len(frames)), "coverage": 0.0, "blinks_per_min": 0.0}
+        for cue in CUE_SOURCES:
+            summary[cue] = 0.0
+        if not seen:
+            return summary
+        summary["coverage"] = round(len(seen) / len(frames), 4)
+        for cue in CUE_SOURCES:
+            summary[cue] = round(sum(f[cue] for f in seen) / len(seen), 4)
+        blinks, closed = 0, False
+        for f in seen:
+            now_closed = f["au43_eyes_closed"] >= BLINK_CLOSED
+            if now_closed and not closed:
+                blinks += 1
+            closed = now_closed
+        summary["blinks_per_min"] = round(blinks * 60.0 / window_sec, 2)
+        return summary
+
+    @staticmethod
+    def _level(score: float) -> str:
+        label = CUE_LEVELS[0][0]
+        for name, floor in CUE_LEVELS:
+            if score >= floor:
+                label = name
+        return label
+
+    @classmethod
+    def estimate(cls, summary: Dict[str, float]) -> Dict[str, object]:
+        s = summary
+        damp = 1.0 - 0.6 * _clamp01(s["au12_smile"])
+        raw = {
+            "pain": (s["au4_brow_lower"] + max(s["au6_cheek_raise"], s["au7_lid_tighten"])
+                     + max(s["au9_nose_wrinkle"], s["au10_upper_lip_raise"]) + s["au43_eyes_closed"]) / 4.0,
+            "sad": (s["au1_inner_brow_raise"] + s["au4_brow_lower"] + s["au15_lip_corner_down"]) / 3.0,
+            "tense": (s["au4_brow_lower"] + s["au7_lid_tighten"] + s["au24_lip_press"]) / 3.0,
+        }
+        coverage = _clamp01(s["coverage"])
+        estimates = []
+        for key, val in raw.items():
+            score = round(_clamp01(val * damp), 3)
+            level = cls._level(score)
+            strength = _clamp01((score - CUE_LEVELS[1][1]) / (CUE_LEVELS[2][1] - CUE_LEVELS[1][1]))
+            confidence = 0.0 if level == "not seen" else round(
+                min(CUE_CONFIDENCE_CAP, (0.3 + 0.5 * strength) * coverage), 2)
+            estimates.append({"key": key, "score": score, "level": level, "confidence": confidence})
+        smile = round(_clamp01(s["au12_smile"]), 3)
+        strong = coverage >= 0.6 and any(e["level"] == "clear" for e in estimates)
+        return {"estimates": estimates, "smile": smile, "coverage": round(coverage, 2), "strong_signal": strong}

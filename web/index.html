@@ -2,30 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Emotion Interpreter — Consent-First Reflection Dashboard</title>
-  <style>
-    body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 28px; }
-    .card { max-width: 780px; margin: 0 auto 20px; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-    .notice { border-left: 4px solid #38bdf8; padding-left: 12px; color: #cbd5e1; font-size: 14px; }
-    button { background: #0284c7; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Face cue reflection: a rough, on-device estimate of whether a face looks pained, sad or tense, plus the public-domain IPIP-50 personality self-check. Not a diagnosis." />
+  <title>Face Cue Reflection · on-device, not a diagnosis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <section class="card" id="consent-gate">
-    <h1>Local Multimodal Reflection Studio</h1>
-    <p class="notice">
-      <strong>EU AI Act Art. 5(1)(f) Notice:</strong> All webcam &amp; microphone processing stays local in your browser.
-      This tool presents tentative observable cues and alternative explanations for self-reflection only — never hiring, school grading, or surveillance verdicts.
-    </p>
-    <label><input type="checkbox" id="consent-checkbox" /> I give explicit consent to analyze local signals for self-reflection.</label>
-    <br /><br />
-    <button id="start-btn" disabled>Enable Local Reflection Dashboard</button>
-  </section>
-  <script>
-    const cb = document.getElementById("consent-checkbox");
-    const btn = document.getElementById("start-btn");
-    cb.addEventListener("change", () => { btn.disabled = !cb.checked; });
-  </script>
+  <header class="wrap">
+    <span class="badge">Runs on your device</span>
+    <h1>Face Cue Reflection</h1>
+    <p>Your camera picture is read by a face model inside this browser tab. It gives a rough estimate of whether your face <em>looks</em> pained, sad or tense right now. Nothing is recorded, saved or sent anywhere.</p>
+    <aside class="notice" aria-label="Important">
+      <strong>Please read first.</strong> This is not a diagnosis and not a medical or psychological tool. Facial expression is an unreliable sign of what someone feels: people show feelings differently, and the same face can mean many things (Barrett et al., 2019). It is no substitute for a doctor, a therapist or a conversation with someone you trust. Use it only on yourself, or with the clear agreement of the person in front of the camera, and never to judge people at work, at school or for security (the EU AI Act bans emotion recognition at work and in schools).
+    </aside>
+  </header>
+  <main class="wrap">
+    <section class="card" aria-labelledby="cam-h">
+      <h2 id="cam-h">1. Camera cues</h2>
+      <label class="check"><input id="consent-checkbox" type="checkbox" /> I agree to turn on the camera for my own reflection, and I understand the results are rough estimates.</label>
+      <div class="row">
+        <button id="start" type="button" disabled>Start camera</button>
+        <button id="stop" type="button" class="ghost" disabled>Stop camera</button>
+        <button id="neutral" type="button" class="ghost" disabled>Set my neutral face</button>
+        <button id="clear-neutral" type="button" class="ghost" hidden>Clear neutral face</button>
+      </div>
+      <p id="cam-status" class="muted" role="status" aria-live="polite">Camera off.</p>
+      <div class="cam">
+        <video id="video" playsinline muted aria-label="Your camera picture (stays on this device)"></video>
+        <div>
+          <p id="coverage" class="muted"></p>
+          <div id="estimates"></div>
+          <p id="extras" class="muted"></p>
+        </div>
+      </div>
+      <div id="help" class="help" role="note" hidden>
+        <p><strong>Your face has looked strained for a few seconds.</strong> That may mean nothing, but if you are going through something hard, it can help to talk with someone you trust.</p>
+        <p>If you might be in danger, call your local emergency number now. Free, confidential helplines in Morocco and other countries are listed at <a href="https://findahelpline.com/countries/ma" rel="noopener noreferrer" target="_blank">findahelpline.com</a>.</p>
+      </div>
+      <details>
+        <summary>What the camera looks at</summary>
+        <ul id="sources"></ul>
+        <p>Each estimate is an average of face-movement scores over the last 3 seconds, measured by Google’s open MediaPipe Face Landmarker. The pain estimate follows the face movements used in the Prkachin–Solomon pain scale; the sad estimate follows the classic brow-and-lip-corner pattern. A smile lowers all three. The thresholds are not calibrated on any dataset.</p>
+        <p id="alternatives"></p>
+        <p>Setting your neutral face first helps, because everyone’s resting face is different. Voice and body posture are not used yet.</p>
+      </details>
+    </section>
+
+    <section class="card" aria-labelledby="ipip-h">
+      <h2 id="ipip-h">2. Personality self-check (IPIP-50)</h2>
+      <p class="muted">Goldberg’s 50 public-domain statements from the <a href="https://ipip.ori.org/New_IPIP-50-item-scale.htm" rel="noopener noreferrer" target="_blank">International Personality Item Pool</a>. Describe yourself as you generally are now, not as you wish to be. Your answers stay in this tab.</p>
+      <p class="muted">Each statement starts with “I…”.</p>
+      <div id="ipip-form">
+        <div id="ipip-items"></div>
+        <button id="ipip-score" type="button">See my averages</button>
+      </div>
+      <div id="ipip-result" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="wrap"><p class="muted">Part of ai-emotion-interpreter. Face model and runtime: Google MediaPipe (Apache 2.0), served from this site. No analytics, no cookies, no uploads.</p></footer>
 </body>
 </html>

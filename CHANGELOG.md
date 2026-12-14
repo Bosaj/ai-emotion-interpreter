@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-14
+### Added
+- Live page in `web/` (static, deployed on Vercel): opt-in camera cues that estimate whether a face looks in pain, sad or tense, with levels, capped confidence, a neutral-face baseline and a gentle help note on a lasting strong signal; plus the IPIP-50 self-check. Everything runs in the browser; nothing is uploaded or stored.
+- `BlendshapeCueEstimator` in `core.py` and its JavaScript port `web/cues.js`, tested against Python fixtures (`scripts/make_fixtures.py`, `tests/web_engine.test.mjs`, `tests/test_cue_estimator.py`).
+- `web/data.js` generated from `core.py` by `scripts/export_web_data.py`; `tests/test_web_data.py` fails when it or the fixtures are stale.
+- Vendored Google MediaPipe Tasks Vision 1.4.0 runtime and the Face Landmarker model (Apache 2.0) so the page makes no third-party requests.
+- CI job that runs the Node tests; flake8 now also checks `scripts/`.
+
+### Fixed
+- `IPIPBigFiveQuestionnaire` now uses Goldberg's real 50 IPIP items and official keys. The previous bank repeated 10 invented statements 5 times while calling itself validated. Factor codes are now E, A, C, S (Emotional Stability) and I (Intellect / Imagination).
+
 ## [0.1.0] - 2026-10-18
 ### Added
 - Initial repository scaffold: README (with architecture, roadmap and an LLM-handoff section), LICENSE, .gitignore, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue/PR templates, and wiki pages.
