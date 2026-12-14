@@ -96,11 +96,19 @@ class TestHypothesesAndIPIP50(unittest.TestCase):
     def test_50_item_ipip_questionnaire_scoring(self):
         bank = IPIPBigFiveQuestionnaire.build_50_item_bank()
         self.assertEqual(len(bank), 50)
+        self.assertEqual(bank[0].prompt, "Am the life of the party.")
+        self.assertEqual(bank[49].prompt, "Am full of ideas.")
+        for factor in IPIPBigFiveQuestionnaire.FACTORS:
+            self.assertEqual(sum(1 for item in bank if item.factor == factor), 10)
         responses = {item.item_id: 5 for item in bank}
         scored = IPIPBigFiveQuestionnaire.score_responses(responses)
-        # Half reverse-scored (6-5=1) and half forward (5) => factor average = 3.0
-        for val in scored["factor_averages_1_to_5"].values():
-            self.assertEqual(val, 3.0)
+        # Answering 5 everywhere: forward items score 5, reverse items score 1.
+        for factor, val in scored["factor_averages_1_to_5"].items():
+            items = [i for i in bank if i.factor == factor]
+            expected = round(sum(1 if i.reverse_scored else 5 for i in items) / len(items), 2)
+            self.assertEqual(val, expected)
+        self.assertEqual(scored["factor_averages_1_to_5"]["E"], 3.0)
+        self.assertEqual(scored["factor_averages_1_to_5"]["S"], 1.8)
         self.assertIn("reflection_prompt", scored)
 
 

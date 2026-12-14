@@ -1,0 +1,990 @@
+{
+  "baseline": {
+    "au1_inner_brow_raise": 0.0,
+    "au4_brow_lower": 0.19,
+    "au6_cheek_raise": 0.0,
+    "au7_lid_tighten": 0.0,
+    "au9_nose_wrinkle": 0.0,
+    "au10_upper_lip_raise": 0.0,
+    "au12_smile": 0.0,
+    "au15_lip_corner_down": 0.0,
+    "au24_lip_press": 0.05,
+    "au43_eyes_closed": 0.0,
+    "gaze_down": 0.0,
+    "eyes_wide": 0.0
+  },
+  "cues": [
+    {
+      "name": "neutral",
+      "blendshapes": {},
+      "frame": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 1.0,
+        "strong_signal": false
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.27,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.068,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 0.83,
+        "strong_signal": false
+      }
+    },
+    {
+      "name": "pain",
+      "blendshapes": {
+        "browDownLeft": 0.7,
+        "browDownRight": 0.66,
+        "eyeSquintLeft": 0.8,
+        "eyeSquintRight": 0.74,
+        "noseSneerLeft": 0.6,
+        "noseSneerRight": 0.52,
+        "eyeBlinkLeft": 0.3,
+        "eyeBlinkRight": 0.28
+      },
+      "frame": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.68,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.77,
+        "au9_nose_wrinkle": 0.56,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.29,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.49,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.77,
+        "au9_nose_wrinkle": 0.56,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.29,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.68,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.77,
+        "au9_nose_wrinkle": 0.56,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.29,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.575,
+            "level": "clear",
+            "confidence": 0.78
+          },
+          {
+            "key": "sad",
+            "score": 0.227,
+            "level": "slight",
+            "confidence": 0.49
+          },
+          {
+            "key": "tense",
+            "score": 0.483,
+            "level": "clear",
+            "confidence": 0.78
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 1.0,
+        "strong_signal": true
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.68,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.77,
+        "au9_nose_wrinkle": 0.56,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.473,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.621,
+            "level": "clear",
+            "confidence": 0.67
+          },
+          {
+            "key": "sad",
+            "score": 0.227,
+            "level": "slight",
+            "confidence": 0.41
+          },
+          {
+            "key": "tense",
+            "score": 0.483,
+            "level": "clear",
+            "confidence": 0.67
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 0.83,
+        "strong_signal": true
+      }
+    },
+    {
+      "name": "sad",
+      "blendshapes": {
+        "browInnerUp": 0.8,
+        "browDownLeft": 0.3,
+        "browDownRight": 0.25,
+        "mouthFrownLeft": 0.6,
+        "mouthFrownRight": 0.55,
+        "eyeLookDownLeft": 0.4,
+        "eyeLookDownRight": 0.42
+      },
+      "frame": {
+        "au1_inner_brow_raise": 0.8,
+        "au4_brow_lower": 0.275,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.575,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.41,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.8,
+        "au4_brow_lower": 0.085,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.575,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.41,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.8,
+        "au4_brow_lower": 0.275,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.575,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.41,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.069,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.55,
+            "level": "clear",
+            "confidence": 0.78
+          },
+          {
+            "key": "tense",
+            "score": 0.092,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 1.0,
+        "strong_signal": true
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.8,
+        "au4_brow_lower": 0.275,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.0,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.575,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.27,
+        "gaze_down": 0.41,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.136,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.55,
+            "level": "clear",
+            "confidence": 0.67
+          },
+          {
+            "key": "tense",
+            "score": 0.092,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 0.83,
+        "strong_signal": true
+      }
+    },
+    {
+      "name": "tense",
+      "blendshapes": {
+        "browDownLeft": 0.45,
+        "browDownRight": 0.4,
+        "eyeSquintLeft": 0.35,
+        "eyeSquintRight": 0.3,
+        "mouthPressLeft": 0.5,
+        "mouthPressRight": 0.48
+      },
+      "frame": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.425,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.325,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.49,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.235,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.325,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.44,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.425,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.325,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.49,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.188,
+            "level": "slight",
+            "confidence": 0.4
+          },
+          {
+            "key": "sad",
+            "score": 0.142,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.413,
+            "level": "clear",
+            "confidence": 0.78
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 1.0,
+        "strong_signal": true
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.425,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.325,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.49,
+        "au43_eyes_closed": 0.27,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.255,
+            "level": "slight",
+            "confidence": 0.47
+          },
+          {
+            "key": "sad",
+            "score": 0.142,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.413,
+            "level": "clear",
+            "confidence": 0.67
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 0.83,
+        "strong_signal": true
+      }
+    },
+    {
+      "name": "smiling",
+      "blendshapes": {
+        "mouthSmileLeft": 0.9,
+        "mouthSmileRight": 0.85,
+        "cheekSquintLeft": 0.6,
+        "cheekSquintRight": 0.58,
+        "eyeSquintLeft": 0.3,
+        "eyeSquintRight": 0.3
+      },
+      "frame": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.59,
+        "au7_lid_tighten": 0.3,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.875,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.59,
+        "au7_lid_tighten": 0.3,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.875,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.59,
+        "au7_lid_tighten": 0.3,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.875,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.07,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.047,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.875,
+        "coverage": 1.0,
+        "strong_signal": false
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.0,
+        "au6_cheek_raise": 0.59,
+        "au7_lid_tighten": 0.3,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.875,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.0,
+        "au43_eyes_closed": 0.27,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.102,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.0,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.047,
+            "level": "not seen",
+            "confidence": 0.0
+          }
+        ],
+        "smile": 0.875,
+        "coverage": 0.83,
+        "strong_signal": false
+      }
+    },
+    {
+      "name": "slight",
+      "blendshapes": {
+        "browDownLeft": 0.2,
+        "browDownRight": 0.2,
+        "eyeSquintLeft": 0.25,
+        "eyeSquintRight": 0.2,
+        "mouthPressLeft": 0.15,
+        "mouthPressRight": 0.1
+      },
+      "frame": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.2,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.225,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.125,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "frame_with_baseline": {
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.01,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.225,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.075,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "summary_full": {
+        "frames": 30.0,
+        "coverage": 1.0,
+        "blinks_per_min": 0.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.2,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.225,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.125,
+        "au43_eyes_closed": 0.0,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_full": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.106,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "sad",
+            "score": 0.067,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.183,
+            "level": "slight",
+            "confidence": 0.38
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 1.0,
+        "strong_signal": false
+      },
+      "summary_mixed": {
+        "frames": 12.0,
+        "coverage": 0.8333,
+        "blinks_per_min": 60.0,
+        "au1_inner_brow_raise": 0.0,
+        "au4_brow_lower": 0.2,
+        "au6_cheek_raise": 0.0,
+        "au7_lid_tighten": 0.225,
+        "au9_nose_wrinkle": 0.0,
+        "au10_upper_lip_raise": 0.0,
+        "au12_smile": 0.0,
+        "au15_lip_corner_down": 0.0,
+        "au24_lip_press": 0.125,
+        "au43_eyes_closed": 0.27,
+        "gaze_down": 0.0,
+        "eyes_wide": 0.0
+      },
+      "estimate_mixed": {
+        "estimates": [
+          {
+            "key": "pain",
+            "score": 0.174,
+            "level": "slight",
+            "confidence": 0.3
+          },
+          {
+            "key": "sad",
+            "score": 0.067,
+            "level": "not seen",
+            "confidence": 0.0
+          },
+          {
+            "key": "tense",
+            "score": 0.183,
+            "level": "slight",
+            "confidence": 0.32
+          }
+        ],
+        "smile": 0.0,
+        "coverage": 0.83,
+        "strong_signal": false
+      }
+    }
+  ],
+  "empty": {
+    "summary": {
+      "frames": 2.0,
+      "coverage": 0.0,
+      "blinks_per_min": 0.0,
+      "au1_inner_brow_raise": 0.0,
+      "au4_brow_lower": 0.0,
+      "au6_cheek_raise": 0.0,
+      "au7_lid_tighten": 0.0,
+      "au9_nose_wrinkle": 0.0,
+      "au10_upper_lip_raise": 0.0,
+      "au12_smile": 0.0,
+      "au15_lip_corner_down": 0.0,
+      "au24_lip_press": 0.0,
+      "au43_eyes_closed": 0.0,
+      "gaze_down": 0.0,
+      "eyes_wide": 0.0
+    },
+    "estimate": {
+      "estimates": [
+        {
+          "key": "pain",
+          "score": 0.0,
+          "level": "not seen",
+          "confidence": 0.0
+        },
+        {
+          "key": "sad",
+          "score": 0.0,
+          "level": "not seen",
+          "confidence": 0.0
+        },
+        {
+          "key": "tense",
+          "score": 0.0,
+          "level": "not seen",
+          "confidence": 0.0
+        }
+      ],
+      "smile": 0.0,
+      "coverage": 0.0,
+      "strong_signal": false
+    }
+  },
+  "ipip": {
+    "all_fives": {
+      "answers": {
+        "1": 5,
+        "2": 5,
+        "3": 5,
+        "4": 5,
+        "5": 5,
+        "6": 5,
+        "7": 5,
+        "8": 5,
+        "9": 5,
+        "10": 5,
+        "11": 5,
+        "12": 5,
+        "13": 5,
+        "14": 5,
+        "15": 5,
+        "16": 5,
+        "17": 5,
+        "18": 5,
+        "19": 5,
+        "20": 5,
+        "21": 5,
+        "22": 5,
+        "23": 5,
+        "24": 5,
+        "25": 5,
+        "26": 5,
+        "27": 5,
+        "28": 5,
+        "29": 5,
+        "30": 5,
+        "31": 5,
+        "32": 5,
+        "33": 5,
+        "34": 5,
+        "35": 5,
+        "36": 5,
+        "37": 5,
+        "38": 5,
+        "39": 5,
+        "40": 5,
+        "41": 5,
+        "42": 5,
+        "43": 5,
+        "44": 5,
+        "45": 5,
+        "46": 5,
+        "47": 5,
+        "48": 5,
+        "49": 5,
+        "50": 5
+      },
+      "result": {
+        "factor_averages_1_to_5": {
+          "E": 3.0,
+          "A": 3.4,
+          "C": 3.4,
+          "S": 1.8,
+          "I": 3.8
+        },
+        "reflection_prompt": "Your self-reported Intellect / Imagination averaged 3.8/5.0. How did that trait shape how you experienced today's communication moments?"
+      }
+    },
+    "all_threes": {
+      "answers": {
+        "1": 3,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 3,
+        "6": 3,
+        "7": 3,
+        "8": 3,
+        "9": 3,
+        "10": 3,
+        "11": 3,
+        "12": 3,
+        "13": 3,
+        "14": 3,
+        "15": 3,
+        "16": 3,
+        "17": 3,
+        "18": 3,
+        "19": 3,
+        "20": 3,
+        "21": 3,
+        "22": 3,
+        "23": 3,
+        "24": 3,
+        "25": 3,
+        "26": 3,
+        "27": 3,
+        "28": 3,
+        "29": 3,
+        "30": 3,
+        "31": 3,
+        "32": 3,
+        "33": 3,
+        "34": 3,
+        "35": 3,
+        "36": 3,
+        "37": 3,
+        "38": 3,
+        "39": 3,
+        "40": 3,
+        "41": 3,
+        "42": 3,
+        "43": 3,
+        "44": 3,
+        "45": 3,
+        "46": 3,
+        "47": 3,
+        "48": 3,
+        "49": 3,
+        "50": 3
+      },
+      "result": {
+        "factor_averages_1_to_5": {
+          "E": 3.0,
+          "A": 3.0,
+          "C": 3.0,
+          "S": 3.0,
+          "I": 3.0
+        },
+        "reflection_prompt": "Your self-reported Extraversion averaged 3.0/5.0. How did that trait shape how you experienced today's communication moments?"
+      }
+    },
+    "pattern": {
+      "answers": {
+        "1": 3,
+        "2": 5,
+        "3": 2,
+        "4": 4,
+        "5": 1,
+        "6": 3,
+        "7": 5,
+        "8": 2,
+        "9": 4,
+        "10": 1,
+        "11": 3,
+        "12": 5,
+        "13": 2,
+        "14": 4,
+        "15": 1,
+        "16": 3,
+        "17": 5,
+        "18": 2,
+        "19": 4,
+        "20": 1,
+        "21": 3,
+        "22": 5,
+        "23": 2,
+        "24": 4,
+        "25": 1,
+        "26": 3,
+        "27": 5,
+        "28": 2,
+        "29": 4,
+        "30": 1,
+        "31": 3,
+        "32": 5,
+        "33": 2,
+        "34": 4,
+        "35": 1,
+        "36": 3,
+        "37": 5,
+        "38": 2,
+        "39": 4,
+        "40": 1,
+        "41": 3,
+        "42": 5,
+        "43": 2,
+        "44": 4,
+        "45": 1,
+        "46": 3,
+        "47": 5,
+        "48": 2,
+        "49": 4,
+        "50": 1
+      },
+      "result": {
+        "factor_averages_1_to_5": {
+          "E": 3.0,
+          "A": 3.4,
+          "C": 2.8,
+          "S": 2.4,
+          "I": 2.2
+        },
+        "reflection_prompt": "Your self-reported Agreeableness averaged 3.4/5.0. How did that trait shape how you experienced today's communication moments?"
+      }
+    }
+  }
+}
