@@ -42,10 +42,13 @@ test('rolling window drops old frames', () => {
   assert.equal(w.summary().coverage, 1);
 });
 
-test('IPIP items are the official 50 and scoring matches Python', () => {
-  assert.equal(IPIP.items.length, 50);
-  assert.equal(IPIP.items[0].text, 'Am the life of the party.');
-  for (const c of Object.values(fx.ipip)) assert.deepEqual(scoreResponses(c.answers), c.result);
+test('IPIP banks have 50 items in each language and scoring matches Python', () => {
+  for (const lang of ['en', 'ar', 'fr']) assert.equal(IPIP.banks[lang].length, 50);
+  assert.equal(IPIP.banks.en[0].text, 'Am the life of the party.');
+  assert.equal(IPIP.banks.ar[2].reverse, true);
+  assert.equal(IPIP.banks.fr[2].reverse, false);
+  for (const c of Object.values(fx.ipip)) assert.deepEqual(scoreResponses(c.answers, c.language), c.result);
+  assert.throws(() => scoreResponses(fx.ipip.all_fives_en.answers, 'de'), /language/);
   assert.throws(() => scoreResponses({ 1: 5 }), /Expected 50/);
 });
 

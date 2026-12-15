@@ -55,10 +55,10 @@ This repo is a **scaffold**: README + standard files, no implementation yet. If 
 
 ## Live page
 
-**https://ai-emotion-interpreter.vercel.app** — runs entirely in the browser. Camera frames are analysed in the tab and dropped; nothing is recorded, stored or uploaded, and the page's Content-Security-Policy only allows requests to its own site.
+**https://ai-emotion-interpreter.vercel.app** — runs entirely in the browser, in Arabic (right to left), French and English; the choice is remembered in the browser. Camera frames are analysed in the tab and dropped; nothing is recorded, stored or uploaded, and the page's Content-Security-Policy only allows requests to its own site.
 
 - **Camera cues:** after an explicit opt-in, Google's open MediaPipe Face Landmarker (Apache 2.0, served from this site) reads face movements, and `web/cues.js` turns the last 3 seconds into rough estimates of whether the face looks in pain, sad or tense, each with a level and a capped confidence. "Set my neutral face" subtracts your resting face. If a clear signal lasts, the page shows a gentle note pointing to someone you trust, your local emergency number and [findahelpline.com](https://findahelpline.com/countries/ma).
-- **IPIP-50 self-check:** the 50 public-domain statements with raw averages per factor.
+- **IPIP-50 self-check:** the 50 public-domain statements with raw averages per factor. English uses Goldberg's items. Arabic uses the published version from Zeinoun, Daouk-Öyry, Choueiri & van de Vijver (2017, *Journal of Personality and Social Psychology* 113(3), 453–465), as posted on [ipip.ori.org](https://ipip.ori.org/ArabicBigFiveFactorMarkers2.htm); its items 3, 26 and 45 are substitutes, and items 3 and 45 are reverse-keyed. No French version of these 50 items is published, so French uses the project's own unofficial, unvalidated translation, and the page says so.
 - **Not included:** voice and body posture. This is not a diagnosis or a medical tool, facial expression is an unreliable signal of feelings, and it must not be used on people at work, at school or for surveillance.
 
 `web/cues.js` and `web/ipip.js` port the Python engine and are tested against it:

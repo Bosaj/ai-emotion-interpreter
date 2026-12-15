@@ -30,10 +30,13 @@ def render() -> str:
             "source": IPIPBigFiveQuestionnaire.SOURCE_URL,
             "factors": list(IPIPBigFiveQuestionnaire.FACTORS),
             "factorNames": IPIPBigFiveQuestionnaire.FACTOR_NAMES,
-            "items": [
-                {"id": i.item_id, "text": i.prompt, "factor": i.factor, "reverse": i.reverse_scored}
-                for i in IPIPBigFiveQuestionnaire.build_50_item_bank()
-            ],
+            "banks": {
+                lang: [
+                    {"id": i.item_id, "text": i.prompt, "factor": i.factor, "reverse": i.reverse_scored}
+                    for i in IPIPBigFiveQuestionnaire.build_50_item_bank(lang)
+                ]
+                for lang in ("en", "ar", "fr")
+            },
         },
         "cues": {
             "sources": {k: list(v) for k, v in CUE_SOURCES.items()},

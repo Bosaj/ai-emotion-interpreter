@@ -2,6 +2,7 @@
 // nothing is uploaded or stored. The face model and its runtime are served from this site.
 import { CueWindow, cueFrame, estimate } from './cues.js';
 import { IPIP, scoreResponses } from './ipip.js';
+import { LANGS, T, initialLang, saveLang } from './i18n.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, ...kids) => {
@@ -17,12 +18,10 @@ const bar = (fraction, label) => {
   return el('div', label ? { class: 'bar', role: 'img', 'aria-label': label } : { class: 'bar' }, fill);
 };
 
-const LABELS = {
-  pain: { name: 'Looks in pain', from: 'lowered brows, tightened eyelids or raised cheeks, wrinkled nose or raised upper lip, closed eyes' },
-  sad: { name: 'Looks sad', from: 'raised inner brows, lowered brows, lip corners pulled down' },
-  tense: { name: 'Looks tense or strained', from: 'lowered brows, tightened eyelids, pressed lips' },
-};
-const ALTERNATIVES = 'Concentration, bright light or glare, tiredness, the camera angle, glasses, or simply how this person’s face rests can all look the same to the camera.';
+let lang = initialLang();
+const t = () => T[lang];
+let statusKey = 'camOff';
+let statusExtra = '';
 
 let landmarker = null;
 let stream = null;
@@ -32,13 +31,16 @@ let calibrating = null;
 const windowed = new CueWindow(3000);
 let lastRender = 0;
 
-function setStatus(text) {
-  $('cam-status').textContent = text;
+// Status lines are stored by key so they can be shown again in a new language.
+function setStatus(key, extra = '') {
+  statusKey = key;
+  statusExtra = extra;
+  $('cam-status').textContent = extra ? `${t()[key]} ${extra}` : t()[key];
 }
 
 async function loadModel() {
   if (landmarker) return landmarker;
-  setStatus('Loading the face model (about 18 MB, once)…');
+  setStatus('loading');
   const { FaceLandmarker, FilesetResolver } = await import('./vendor/mediapipe/vision_bundle.mjs');
   const fileset = await FilesetResolver.forVisionTasks(new URL('./vendor/mediapipe/wasm', location.href).href.replace(/\/$/, ''));
   const options = (delegate) => ({
@@ -60,7 +62,7 @@ async function start() {
   $('start').disabled = true;
   try {
     await loadModel();
-    setStatus('Asking for the camera…');
+    setStatus('askCam');
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
     const video = $('video');
     video.srcObject = stream;
@@ -69,10 +71,10 @@ async function start() {
     windowed.clear();
     $('stop').disabled = false;
     $('neutral').disabled = false;
-    setStatus('Running on this device. Nothing is recorded or sent.');
+    setStatus('running');
     loop();
   } catch (e) {
-    setStatus(e && e.name === 'NotAllowedError' ? 'Camera access was declined, so nothing runs.' : `Could not start: ${e && e.message ? e.message : e}`);
+    if (e && e.name === 'NotAllowedError') setStatus('declined'); else setStatus('cantStart', String(e && e.message ? e.message : e));
     stopCamera();
   }
 }
@@ -87,6 +89,7 @@ function stopCamera() {
   $('stop').disabled = true;
   $('neutral').disabled = true;
   $('help').hidden = true;
+  lastSummary = null;
 }
 
 let lastVideoTime = -1;
@@ -113,81 +116,131 @@ function loop() {
 
 function startNeutral() {
   calibrating = { until: performance.now() + 2000, frames: [] };
-  setStatus('Keep a relaxed, everyday face for 2 seconds…');
+  setStatus('holdNeutral');
 }
 
 function finishNeutral() {
   const { frames } = calibrating;
   calibrating = null;
   if (!frames.length) {
-    setStatus('No face was found, so the neutral face was not set.');
+    setStatus('noFaceNeutral');
     return;
   }
   baseline = {};
   for (const key of Object.keys(frames[0])) baseline[key] = frames.reduce((a, f) => a + f[key], 0) / frames.length;
   windowed.clear();
   $('clear-neutral').hidden = false;
-  setStatus('Neutral face set. Estimates now show changes from it.');
+  setStatus('neutralSet');
 }
 
+let lastSummary = null;
 function render() {
   const s = windowed.summary();
+  if (s) lastSummary = s;
+  paintEstimates();
+}
+
+function paintEstimates() {
+  const s = lastSummary;
   if (!s) return;
+  const L = t();
   const r = estimate(s);
-  $('coverage').textContent = r.coverage < 0.5 ? 'A face is found in under half of the frames, so the estimates below are weak. Face the camera in good light.' : `Face found in ${Math.round(r.coverage * 100)}% of frames over the last 3 seconds.`;
+  $('coverage').textContent = r.coverage < 0.5 ? L.weak : L.coverage(Math.round(r.coverage * 100));
   $('estimates').replaceChildren(...r.estimates.map((e) => {
-    const conf = e.level === 'not seen' ? 'no estimate' : `rough estimate, confidence ${Math.round(e.confidence * 100)}%`;
+    const conf = e.level === 'not seen' ? L.noEstimate : L.roughConf(Math.round(e.confidence * 100));
     return el('div', { class: `est ${e.level.replace(' ', '-')}` },
-      el('div', { class: 'est-head' }, el('strong', {}, LABELS[e.key].name), el('span', {}, `${e.level} · ${conf}`)),
-      bar(e.score, `${LABELS[e.key].name}: ${e.level}`));
+      el('div', { class: 'est-head' }, el('strong', {}, L.cue[e.key]), el('span', {}, `${L.level[e.level]} \u00b7 ${conf}`)),
+      bar(e.score, `${L.cue[e.key]}: ${L.level[e.level]}`));
   }));
-  const gaze = s.gaze_down >= 0.35 ? 'clearly down' : s.gaze_down >= 0.15 ? 'a little down' : 'mostly ahead';
-  $('extras').textContent = `Smiling: ${r.smile >= 0.35 ? 'clear' : r.smile >= 0.15 ? 'slight' : 'not seen'} · Eyes looking ${gaze} · About ${Math.round(s.blinks_per_min)} blinks a minute`;
-  $('help').hidden = !r.strong_signal;
+  const gaze = s.gaze_down >= 0.35 ? L.gaze.down : s.gaze_down >= 0.15 ? L.gaze.little : L.gaze.ahead;
+  const smile = r.smile >= 0.35 ? 'clear' : r.smile >= 0.15 ? 'slight' : 'not seen';
+  $('extras').textContent = `${L.smiling}: ${L.level[smile]} \u00b7 ${L.eyes}: ${gaze} \u00b7 ${L.blinks(Math.round(s.blinks_per_min))}`;
+  $('help').hidden = !(running && r.strong_signal);
 }
 
 function buildIpip() {
-  const opts = ['Very inaccurate', 'Moderately inaccurate', 'Neither', 'Moderately accurate', 'Very accurate'];
-  $('ipip-items').replaceChildren(...IPIP.items.map((item) => el('fieldset', { class: 'item' },
+  const L = t();
+  const bank = IPIP.banks[lang];
+  $('ipip-items').replaceChildren(...bank.map((item) => el('fieldset', { class: 'item' },
     el('legend', {}, `${item.id}. ${item.text}`),
-    el('div', { class: 'scale' }, ...opts.map((o, i) => el('label', {}, el('input', { type: 'radio', name: `q${item.id}`, value: String(i + 1) }), o))))));
+    el('div', { class: 'scale' }, ...L.scale.map((o, i) => el('label', {}, el('input', { type: 'radio', name: `q${item.id}`, value: String(i + 1) }), o))))));
 }
 
+let lastScore = null;
 function scoreIpip() {
+  const L = t();
   const answers = {};
   const missing = [];
-  for (const item of IPIP.items) {
+  for (const item of IPIP.banks[lang]) {
     const picked = document.querySelector(`input[name=q${item.id}]:checked`);
     if (picked) answers[item.id] = Number(picked.value); else missing.push(item.id);
   }
   if (missing.length) {
-    $('ipip-result').replaceChildren(el('p', { class: 'warn', role: 'alert' }, `${missing.length} statements still need an answer (first: number ${missing[0]}).`));
+    lastScore = null;
+    $('ipip-result').replaceChildren(el('p', { class: 'warn', role: 'alert' }, L.missing(missing.length, missing[0])));
     return;
   }
-  const r = scoreResponses(answers);
+  lastScore = scoreResponses(answers, lang);
+  paintScore();
+}
+
+function paintScore() {
+  if (!lastScore) return;
+  const L = t();
+  const avg = lastScore.factor_averages_1_to_5;
+  let top = IPIP.factors[0];
+  for (const f of IPIP.factors) if (avg[f] > avg[top]) top = f;
   $('ipip-result').replaceChildren(
-    ...IPIP.factors.map((f) => {
-      const v = r.factor_averages_1_to_5[f];
-      return el('div', { class: 'est' },
-        el('div', { class: 'est-head' }, el('strong', {}, IPIP.factorNames[f]), el('span', {}, `${v} of 5`)),
-        bar((v - 1) / 4));
-    }),
-    el('p', {}, r.reflection_prompt),
-    el('p', { class: 'muted' }, 'These are your raw averages from 1 to 5. No comparison with other people is applied. They describe how you see yourself today, not a diagnosis.'));
+    ...IPIP.factors.map((f) => el('div', { class: 'est' },
+      el('div', { class: 'est-head' }, el('strong', {}, L.factors[f]), el('span', {}, L.of5(avg[f]))),
+      bar((avg[f] - 1) / 4))),
+    el('p', {}, L.reflect(L.factors[top], avg[top])),
+    el('p', { class: 'muted' }, L.rawNote));
+}
+
+function applyLang(next, { fromUser = false } = {}) {
+  const changedBank = fromUser && next !== lang;
+  lang = next;
+  saveLang(lang);
+  const L = t();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.title = L.docTitle;
+  document.querySelectorAll('[data-t]').forEach((n) => { n.textContent = L[n.dataset.t] ?? ''; });
+  $('lang-group').setAttribute('aria-label', L.langLabel);
+  document.querySelectorAll('#lang-group button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  $('video').setAttribute('aria-label', L.videoLabel);
+  $('sources').replaceChildren(...Object.keys(L.cue).map((k) => el('li', {}, el('strong', {}, `${L.cue[k]}: `), L.from[k])));
+  setStatus(statusKey, statusExtra);
+  paintEstimates();
+  if (changedBank) {
+    // Different statements (and, in Arabic, three different keys): earlier answers no longer apply.
+    const hadAnswers = document.querySelector('#ipip-items input:checked');
+    buildIpip();
+    lastScore = null;
+    $('ipip-result').replaceChildren(...(hadAnswers ? [el('p', { class: 'muted' }, L.langChanged)] : []));
+  } else if (!fromUser) {
+    buildIpip();
+  } else {
+    paintScore();
+  }
 }
 
 function init() {
-  for (const [key, v] of Object.entries(LABELS)) $('sources').append(el('li', {}, el('strong', {}, `${v.name}: `), v.from));
-  $('alternatives').textContent = ALTERNATIVES;
+  for (const code of LANGS) {
+    const b = el('button', { type: 'button', class: 'ghost lang', 'data-lang': code, lang: code }, T[code].langName);
+    b.addEventListener('click', () => applyLang(code, { fromUser: true }));
+    $('lang-group').append(b);
+  }
   $('consent-checkbox').checked = false;
   $('consent-checkbox').addEventListener('change', () => { $('start').disabled = !$('consent-checkbox').checked || running; if (!$('consent-checkbox').checked && running) stopCamera(); });
   $('start').addEventListener('click', start);
-  $('stop').addEventListener('click', () => { stopCamera(); setStatus('Camera off.'); });
+  $('stop').addEventListener('click', () => { stopCamera(); setStatus('camOff'); });
   $('neutral').addEventListener('click', startNeutral);
-  $('clear-neutral').addEventListener('click', () => { baseline = null; windowed.clear(); $('clear-neutral').hidden = true; setStatus('Neutral face cleared.'); });
-  document.addEventListener('visibilitychange', () => { if (document.hidden && running) { stopCamera(); setStatus('Camera turned off because the page was hidden.'); } });
-  buildIpip();
+  $('clear-neutral').addEventListener('click', () => { baseline = null; windowed.clear(); $('clear-neutral').hidden = true; setStatus('neutralCleared'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && running) { stopCamera(); setStatus('hiddenOff'); } });
   $('ipip-score').addEventListener('click', scoreIpip);
+  applyLang(lang);
 }
 
 init();
