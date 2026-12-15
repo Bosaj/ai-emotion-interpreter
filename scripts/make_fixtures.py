@@ -59,8 +59,9 @@ def build() -> dict:
         "all_threes": {i: 3 for i in range(1, 51)},
         "pattern": {i: (i * 7) % 5 + 1 for i in range(1, 51)},
     }
-    ipip = {name: {"answers": {str(k): v for k, v in ans.items()}, "result": Q.score_responses(ans)}
-            for name, ans in answer_sets.items()}
+    ipip = {f"{name}_{lang}": {"language": lang, "answers": {str(k): v for k, v in ans.items()},
+                               "result": Q.score_responses(ans, lang)}
+            for name, ans in answer_sets.items() for lang in ("en", "ar", "fr")}
     return {"baseline": baseline, "cues": cases, "empty": {"summary": empty, "estimate": E.estimate(empty)},
             "ipip": ipip}
 

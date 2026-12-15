@@ -4,6 +4,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-15
+### Added
+- The whole page in Arabic (right to left), French and English, with a language switcher; the choice is kept in the browser (`web/i18n.js`).
+- Arabic IPIP-50 from Zeinoun et al. (2017) with its own keys, and an unofficial French translation of Goldberg's items. `IPIPBigFiveQuestionnaire.build_50_item_bank` and `score_responses` take a `language` (`en`, `ar`, `fr`).
+
 ## [0.5.0] - 2026-12-14
 ### Added
 - Live page in `web/` (static, deployed on Vercel): opt-in camera cues that estimate whether a face looks in pain, sad or tense, with levels, capped confidence, a neutral-face baseline and a gentle help note on a lasting strong signal; plus the IPIP-50 self-check. Everything runs in the browser; nothing is uploaded or stored.

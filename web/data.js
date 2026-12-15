@@ -16,308 +16,914 @@ export default {
       "S": "Emotional Stability",
       "I": "Intellect / Imagination"
     },
-    "items": [
-      {
-        "id": 1,
-        "text": "Am the life of the party.",
-        "factor": "E",
-        "reverse": false
-      },
-      {
-        "id": 2,
-        "text": "Feel little concern for others.",
-        "factor": "A",
-        "reverse": true
-      },
-      {
-        "id": 3,
-        "text": "Am always prepared.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 4,
-        "text": "Get stressed out easily.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 5,
-        "text": "Have a rich vocabulary.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 6,
-        "text": "Don't talk a lot.",
-        "factor": "E",
-        "reverse": true
-      },
-      {
-        "id": 7,
-        "text": "Am interested in people.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 8,
-        "text": "Leave my belongings around.",
-        "factor": "C",
-        "reverse": true
-      },
-      {
-        "id": 9,
-        "text": "Am relaxed most of the time.",
-        "factor": "S",
-        "reverse": false
-      },
-      {
-        "id": 10,
-        "text": "Have difficulty understanding abstract ideas.",
-        "factor": "I",
-        "reverse": true
-      },
-      {
-        "id": 11,
-        "text": "Feel comfortable around people.",
-        "factor": "E",
-        "reverse": false
-      },
-      {
-        "id": 12,
-        "text": "Insult people.",
-        "factor": "A",
-        "reverse": true
-      },
-      {
-        "id": 13,
-        "text": "Pay attention to details.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 14,
-        "text": "Worry about things.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 15,
-        "text": "Have a vivid imagination.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 16,
-        "text": "Keep in the background.",
-        "factor": "E",
-        "reverse": true
-      },
-      {
-        "id": 17,
-        "text": "Sympathize with others' feelings.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 18,
-        "text": "Make a mess of things.",
-        "factor": "C",
-        "reverse": true
-      },
-      {
-        "id": 19,
-        "text": "Seldom feel blue.",
-        "factor": "S",
-        "reverse": false
-      },
-      {
-        "id": 20,
-        "text": "Am not interested in abstract ideas.",
-        "factor": "I",
-        "reverse": true
-      },
-      {
-        "id": 21,
-        "text": "Start conversations.",
-        "factor": "E",
-        "reverse": false
-      },
-      {
-        "id": 22,
-        "text": "Am not interested in other people's problems.",
-        "factor": "A",
-        "reverse": true
-      },
-      {
-        "id": 23,
-        "text": "Get chores done right away.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 24,
-        "text": "Am easily disturbed.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 25,
-        "text": "Have excellent ideas.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 26,
-        "text": "Have little to say.",
-        "factor": "E",
-        "reverse": true
-      },
-      {
-        "id": 27,
-        "text": "Have a soft heart.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 28,
-        "text": "Often forget to put things back in their proper place.",
-        "factor": "C",
-        "reverse": true
-      },
-      {
-        "id": 29,
-        "text": "Get upset easily.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 30,
-        "text": "Do not have a good imagination.",
-        "factor": "I",
-        "reverse": true
-      },
-      {
-        "id": 31,
-        "text": "Talk to a lot of different people at parties.",
-        "factor": "E",
-        "reverse": false
-      },
-      {
-        "id": 32,
-        "text": "Am not really interested in others.",
-        "factor": "A",
-        "reverse": true
-      },
-      {
-        "id": 33,
-        "text": "Like order.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 34,
-        "text": "Change my mood a lot.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 35,
-        "text": "Am quick to understand things.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 36,
-        "text": "Don't like to draw attention to myself.",
-        "factor": "E",
-        "reverse": true
-      },
-      {
-        "id": 37,
-        "text": "Take time out for others.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 38,
-        "text": "Shirk my duties.",
-        "factor": "C",
-        "reverse": true
-      },
-      {
-        "id": 39,
-        "text": "Have frequent mood swings.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 40,
-        "text": "Use difficult words.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 41,
-        "text": "Don't mind being the center of attention.",
-        "factor": "E",
-        "reverse": false
-      },
-      {
-        "id": 42,
-        "text": "Feel others' emotions.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 43,
-        "text": "Follow a schedule.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 44,
-        "text": "Get irritated easily.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 45,
-        "text": "Spend time reflecting on things.",
-        "factor": "I",
-        "reverse": false
-      },
-      {
-        "id": 46,
-        "text": "Am quiet around strangers.",
-        "factor": "E",
-        "reverse": true
-      },
-      {
-        "id": 47,
-        "text": "Make people feel at ease.",
-        "factor": "A",
-        "reverse": false
-      },
-      {
-        "id": 48,
-        "text": "Am exacting in my work.",
-        "factor": "C",
-        "reverse": false
-      },
-      {
-        "id": 49,
-        "text": "Often feel blue.",
-        "factor": "S",
-        "reverse": true
-      },
-      {
-        "id": 50,
-        "text": "Am full of ideas.",
-        "factor": "I",
-        "reverse": false
-      }
-    ]
+    "banks": {
+      "en": [
+        {
+          "id": 1,
+          "text": "Am the life of the party.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 2,
+          "text": "Feel little concern for others.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 3,
+          "text": "Am always prepared.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 4,
+          "text": "Get stressed out easily.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 5,
+          "text": "Have a rich vocabulary.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 6,
+          "text": "Don't talk a lot.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 7,
+          "text": "Am interested in people.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 8,
+          "text": "Leave my belongings around.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 9,
+          "text": "Am relaxed most of the time.",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 10,
+          "text": "Have difficulty understanding abstract ideas.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 11,
+          "text": "Feel comfortable around people.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 12,
+          "text": "Insult people.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 13,
+          "text": "Pay attention to details.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 14,
+          "text": "Worry about things.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 15,
+          "text": "Have a vivid imagination.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 16,
+          "text": "Keep in the background.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 17,
+          "text": "Sympathize with others' feelings.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 18,
+          "text": "Make a mess of things.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 19,
+          "text": "Seldom feel blue.",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 20,
+          "text": "Am not interested in abstract ideas.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 21,
+          "text": "Start conversations.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 22,
+          "text": "Am not interested in other people's problems.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 23,
+          "text": "Get chores done right away.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 24,
+          "text": "Am easily disturbed.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 25,
+          "text": "Have excellent ideas.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 26,
+          "text": "Have little to say.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 27,
+          "text": "Have a soft heart.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 28,
+          "text": "Often forget to put things back in their proper place.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 29,
+          "text": "Get upset easily.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 30,
+          "text": "Do not have a good imagination.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 31,
+          "text": "Talk to a lot of different people at parties.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 32,
+          "text": "Am not really interested in others.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 33,
+          "text": "Like order.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 34,
+          "text": "Change my mood a lot.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 35,
+          "text": "Am quick to understand things.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 36,
+          "text": "Don't like to draw attention to myself.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 37,
+          "text": "Take time out for others.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 38,
+          "text": "Shirk my duties.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 39,
+          "text": "Have frequent mood swings.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 40,
+          "text": "Use difficult words.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 41,
+          "text": "Don't mind being the center of attention.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 42,
+          "text": "Feel others' emotions.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 43,
+          "text": "Follow a schedule.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 44,
+          "text": "Get irritated easily.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 45,
+          "text": "Spend time reflecting on things.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 46,
+          "text": "Am quiet around strangers.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 47,
+          "text": "Make people feel at ease.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 48,
+          "text": "Am exacting in my work.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 49,
+          "text": "Often feel blue.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 50,
+          "text": "Am full of ideas.",
+          "factor": "I",
+          "reverse": false
+        }
+      ],
+      "ar": [
+        {
+          "id": 1,
+          "text": "أنا ممتع في الحفلات و المناسبات",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 2,
+          "text": "أشعر بالقليل من الإهتمام تجاه الآخرين",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 3,
+          "text": "أؤجل القرارات",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 4,
+          "text": "أشعر بالضغط النفسي بسهولة",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 5,
+          "text": "لدي الكثير من الكلمات و المفردات",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 6,
+          "text": "لا أتكلم كثيرا",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 7,
+          "text": "أنا مهتم بالناس",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 8,
+          "text": "أضع ممتلكاتي/ أشيائي بدون نظام",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 9,
+          "text": "أشعر بالراحة النفسية معظم الوقت",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 10,
+          "text": "أجد صعوبة في فهم الأفكار العميقة/المجردة",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 11,
+          "text": "أشعر بالارتياح مع الآخرين",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 12,
+          "text": "أنا أهين الآخرين",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 13,
+          "text": "أهتم بالتفاصيل",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 14,
+          "text": "أقلق تجاه بعض الأمور",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 15,
+          "text": "عندي خيال واسع",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 16,
+          "text": "لا أحب أن أكون موضع الإنتباه",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 17,
+          "text": "أتعاطف مع مشاعر الآخرين",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 18,
+          "text": "أسبب الفوضى من حولي",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 19,
+          "text": "نادرا ما أشعر بالحزن",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 20,
+          "text": "ليس لدي اهتمام بالأفكار العميقة/ المجردة",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 21,
+          "text": "أبادر/أبدأ الحديث مع الآخرين",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 22,
+          "text": "ليس لدي اهتمام بمشاكل الآخرين",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 23,
+          "text": "أنجز الأشغال فورا",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 24,
+          "text": "أنزعج بسهولة",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 25,
+          "text": "عندي أفكار ممتازة",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 26,
+          "text": "أكبت مشاعري",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 27,
+          "text": "أنا طيب القلب",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 28,
+          "text": "غالبا ما أنسى أن أرجع الأشياء إلى مكانها الصحيح",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 29,
+          "text": "أشعر بالانزعاج بسرعة",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 30,
+          "text": "ليس لدي خيال واسع",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 31,
+          "text": "أتحدث مع الكثير من الناس في الحفلات و المناسبات",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 32,
+          "text": "ليس لدي اهتمام حقيقي بالآخرين",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 33,
+          "text": "أحب النظام",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 34,
+          "text": "كثيرا ما أغير مزاجي",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 35,
+          "text": "أفهم الأشياء بسرعة",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 36,
+          "text": "لا أحب لفت الأنظار إلى نفسي",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 37,
+          "text": "أخصص/ أفرّغ بعضا من وقتي لأكون مع الآخرين",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 38,
+          "text": "أتفادى واجباتي",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 39,
+          "text": "كثيرا ما يتغير مزاجي بسرعة",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 40,
+          "text": "أستخدم كلمات (مفردات) صعبة",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 41,
+          "text": "لا أمانع أن أكون مركز الاهتمام",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 42,
+          "text": "أشعر بأحاسيس الآخرين",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 43,
+          "text": "ألتزم بجدول أعمال",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 44,
+          "text": "أشعر بالغضب بسهولة",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 45,
+          "text": "أتجنب المناقشات الفلسفية",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 46,
+          "text": "أكون صامتا حول الغرباء",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 47,
+          "text": "أُشعر الآخرين من حولي بالراحة",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 48,
+          "text": "أنا دقيق و صارم في عملي",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 49,
+          "text": "كثيرا ما أشعر بالحزن",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 50,
+          "text": "أنا مفعم بالأفكار",
+          "factor": "I",
+          "reverse": false
+        }
+      ],
+      "fr": [
+        {
+          "id": 1,
+          "text": "Je suis l'âme de la fête.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 2,
+          "text": "Je me soucie peu des autres.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 3,
+          "text": "Je suis toujours prêt(e).",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 4,
+          "text": "Je suis facilement stressé(e).",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 5,
+          "text": "J'ai un vocabulaire riche.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 6,
+          "text": "Je ne parle pas beaucoup.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 7,
+          "text": "Je m'intéresse aux gens.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 8,
+          "text": "Je laisse traîner mes affaires.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 9,
+          "text": "Je suis détendu(e) la plupart du temps.",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 10,
+          "text": "J'ai du mal à comprendre les idées abstraites.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 11,
+          "text": "Je me sens à l'aise avec les gens.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 12,
+          "text": "J'insulte les gens.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 13,
+          "text": "Je fais attention aux détails.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 14,
+          "text": "Je me fais du souci.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 15,
+          "text": "J'ai une imagination débordante.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 16,
+          "text": "Je reste en retrait.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 17,
+          "text": "Je compatis aux sentiments des autres.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 18,
+          "text": "Je mets le désordre dans les choses.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 19,
+          "text": "J'ai rarement le cafard.",
+          "factor": "S",
+          "reverse": false
+        },
+        {
+          "id": 20,
+          "text": "Les idées abstraites ne m'intéressent pas.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 21,
+          "text": "J'engage la conversation.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 22,
+          "text": "Les problèmes des autres ne m'intéressent pas.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 23,
+          "text": "Je fais les corvées tout de suite.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 24,
+          "text": "Je suis facilement perturbé(e).",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 25,
+          "text": "J'ai d'excellentes idées.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 26,
+          "text": "J'ai peu de choses à dire.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 27,
+          "text": "J'ai le cœur tendre.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 28,
+          "text": "J'oublie souvent de remettre les choses à leur place.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 29,
+          "text": "Je suis facilement contrarié(e).",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 30,
+          "text": "Je n'ai pas beaucoup d'imagination.",
+          "factor": "I",
+          "reverse": true
+        },
+        {
+          "id": 31,
+          "text": "Je parle à beaucoup de personnes différentes dans les soirées.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 32,
+          "text": "Les autres ne m'intéressent pas vraiment.",
+          "factor": "A",
+          "reverse": true
+        },
+        {
+          "id": 33,
+          "text": "J'aime l'ordre.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 34,
+          "text": "Je change souvent d'humeur.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 35,
+          "text": "Je comprends vite.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 36,
+          "text": "Je n'aime pas attirer l'attention sur moi.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 37,
+          "text": "Je prends du temps pour les autres.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 38,
+          "text": "Je me dérobe à mes obligations.",
+          "factor": "C",
+          "reverse": true
+        },
+        {
+          "id": 39,
+          "text": "J'ai de fréquentes sautes d'humeur.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 40,
+          "text": "J'utilise des mots difficiles.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 41,
+          "text": "Cela ne me dérange pas d'être le centre de l'attention.",
+          "factor": "E",
+          "reverse": false
+        },
+        {
+          "id": 42,
+          "text": "Je ressens les émotions des autres.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 43,
+          "text": "Je suis un emploi du temps.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 44,
+          "text": "Je m'irrite facilement.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 45,
+          "text": "Je passe du temps à réfléchir sur les choses.",
+          "factor": "I",
+          "reverse": false
+        },
+        {
+          "id": 46,
+          "text": "Je suis silencieux(se) avec les inconnus.",
+          "factor": "E",
+          "reverse": true
+        },
+        {
+          "id": 47,
+          "text": "Je mets les gens à l'aise.",
+          "factor": "A",
+          "reverse": false
+        },
+        {
+          "id": 48,
+          "text": "Je suis exigeant(e) dans mon travail.",
+          "factor": "C",
+          "reverse": false
+        },
+        {
+          "id": 49,
+          "text": "J'ai souvent le cafard.",
+          "factor": "S",
+          "reverse": true
+        },
+        {
+          "id": 50,
+          "text": "Je déborde d'idées.",
+          "factor": "I",
+          "reverse": false
+        }
+      ]
+    }
   },
   "cues": {
     "sources": {

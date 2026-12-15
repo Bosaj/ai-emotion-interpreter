@@ -335,6 +335,128 @@ IPIP_50_ITEMS: Tuple[Tuple[str, str, bool], ...] = (
 )
 
 
+# Arabic IPIP-50 used by Zeinoun, Daouk-Öyry, Choueiri & van de Vijver (2017),
+# Journal of Personality and Social Psychology 113(3), 453-465, as published at
+# https://ipip.ori.org/ArabicBigFiveFactorMarkers2.htm. Items 3, 26 and 45 replace
+# Goldberg's originals with other IPIP items, so their keys differ from English.
+IPIP_50_ARABIC: Tuple[Tuple[str, str, bool], ...] = (
+    ('أنا ممتع في الحفلات و المناسبات', "E", False),
+    ('أشعر بالقليل من الإهتمام تجاه الآخرين', "A", True),
+    ('أؤجل القرارات', "C", True),
+    ('أشعر بالضغط النفسي بسهولة', "S", True),
+    ('لدي الكثير من الكلمات و المفردات', "I", False),
+    ('لا أتكلم كثيرا', "E", True),
+    ('أنا مهتم بالناس', "A", False),
+    ('أضع ممتلكاتي/ أشيائي بدون نظام', "C", True),
+    ('أشعر بالراحة النفسية معظم الوقت', "S", False),
+    ('أجد صعوبة في فهم الأفكار العميقة/المجردة', "I", True),
+    ('أشعر بالارتياح مع الآخرين', "E", False),
+    ('أنا أهين الآخرين', "A", True),
+    ('أهتم بالتفاصيل', "C", False),
+    ('أقلق تجاه بعض الأمور', "S", True),
+    ('عندي خيال واسع', "I", False),
+    ('لا أحب أن أكون موضع الإنتباه', "E", True),
+    ('أتعاطف مع مشاعر الآخرين', "A", False),
+    ('أسبب الفوضى من حولي', "C", True),
+    ('نادرا ما أشعر بالحزن', "S", False),
+    ('ليس لدي اهتمام بالأفكار العميقة/ المجردة', "I", True),
+    ('أبادر/أبدأ الحديث مع الآخرين', "E", False),
+    ('ليس لدي اهتمام بمشاكل الآخرين', "A", True),
+    ('أنجز الأشغال فورا', "C", False),
+    ('أنزعج بسهولة', "S", True),
+    ('عندي أفكار ممتازة', "I", False),
+    ('أكبت مشاعري', "E", True),
+    ('أنا طيب القلب', "A", False),
+    ('غالبا ما أنسى أن أرجع الأشياء إلى مكانها الصحيح', "C", True),
+    ('أشعر بالانزعاج بسرعة', "S", True),
+    ('ليس لدي خيال واسع', "I", True),
+    ('أتحدث مع الكثير من الناس في الحفلات و المناسبات', "E", False),
+    ('ليس لدي اهتمام حقيقي بالآخرين', "A", True),
+    ('أحب النظام', "C", False),
+    ('كثيرا ما أغير مزاجي', "S", True),
+    ('أفهم الأشياء بسرعة', "I", False),
+    ('لا أحب لفت الأنظار إلى نفسي', "E", True),
+    ('أخصص/ أفرّغ بعضا من وقتي لأكون مع الآخرين', "A", False),
+    ('أتفادى واجباتي', "C", True),
+    ('كثيرا ما يتغير مزاجي بسرعة', "S", True),
+    ('أستخدم كلمات (مفردات) صعبة', "I", False),
+    ('لا أمانع أن أكون مركز الاهتمام', "E", False),
+    ('أشعر بأحاسيس الآخرين', "A", False),
+    ('ألتزم بجدول أعمال', "C", False),
+    ('أشعر بالغضب بسهولة', "S", True),
+    ('أتجنب المناقشات الفلسفية', "I", True),
+    ('أكون صامتا حول الغرباء', "E", True),
+    ('أُشعر الآخرين من حولي بالراحة', "A", False),
+    ('أنا دقيق و صارم في عملي', "C", False),
+    ('كثيرا ما أشعر بالحزن', "S", True),
+    ('أنا مفعم بالأفكار', "I", False),
+)
+
+# French: no published French version of the 50 markers exists on the IPIP site,
+# so this is the project's own unofficial translation of Goldberg's English items
+# (same order and keys). It has not been validated.
+IPIP_50_FRENCH: Tuple[Tuple[str, str, bool], ...] = tuple(
+    (text, factor, rev) for text, (_, factor, rev) in zip((
+        "Je suis l'âme de la fête.",
+        'Je me soucie peu des autres.',
+        'Je suis toujours prêt(e).',
+        'Je suis facilement stressé(e).',
+        "J'ai un vocabulaire riche.",
+        'Je ne parle pas beaucoup.',
+        "Je m'intéresse aux gens.",
+        'Je laisse traîner mes affaires.',
+        'Je suis détendu(e) la plupart du temps.',
+        "J'ai du mal à comprendre les idées abstraites.",
+        "Je me sens à l'aise avec les gens.",
+        "J'insulte les gens.",
+        'Je fais attention aux détails.',
+        'Je me fais du souci.',
+        "J'ai une imagination débordante.",
+        'Je reste en retrait.',
+        'Je compatis aux sentiments des autres.',
+        'Je mets le désordre dans les choses.',
+        "J'ai rarement le cafard.",
+        "Les idées abstraites ne m'intéressent pas.",
+        "J'engage la conversation.",
+        "Les problèmes des autres ne m'intéressent pas.",
+        'Je fais les corvées tout de suite.',
+        'Je suis facilement perturbé(e).',
+        "J'ai d'excellentes idées.",
+        "J'ai peu de choses à dire.",
+        "J'ai le cœur tendre.",
+        "J'oublie souvent de remettre les choses à leur place.",
+        'Je suis facilement contrarié(e).',
+        "Je n'ai pas beaucoup d'imagination.",
+        'Je parle à beaucoup de personnes différentes dans les soirées.',
+        "Les autres ne m'intéressent pas vraiment.",
+        "J'aime l'ordre.",
+        "Je change souvent d'humeur.",
+        'Je comprends vite.',
+        "Je n'aime pas attirer l'attention sur moi.",
+        'Je prends du temps pour les autres.',
+        'Je me dérobe à mes obligations.',
+        "J'ai de fréquentes sautes d'humeur.",
+        "J'utilise des mots difficiles.",
+        "Cela ne me dérange pas d'être le centre de l'attention.",
+        'Je ressens les émotions des autres.',
+        'Je suis un emploi du temps.',
+        "Je m'irrite facilement.",
+        'Je passe du temps à réfléchir sur les choses.',
+        'Je suis silencieux(se) avec les inconnus.',
+        "Je mets les gens à l'aise.",
+        'Je suis exigeant(e) dans mon travail.',
+        "J'ai souvent le cafard.",
+        "Je déborde d'idées.",
+    ), IPIP_50_ITEMS)
+)
+
+IPIP_50_BANKS: Dict[str, Tuple[Tuple[str, str, bool], ...]] = {
+    "en": IPIP_50_ITEMS,
+    "ar": IPIP_50_ARABIC,
+    "fr": IPIP_50_FRENCH,
+}
+
+
 class IPIPBigFiveQuestionnaire:
     """
     #4 & #11 (v0.4 UI): Goldberg's public-domain 50-item IPIP Big-Five Factor Markers
@@ -353,17 +475,20 @@ class IPIPBigFiveQuestionnaire:
     SOURCE_URL = "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
 
     @classmethod
-    def build_50_item_bank(cls) -> List[IPIPItem]:
-        """Returns the 50 items in their official order with factor and reverse key."""
+    def build_50_item_bank(cls, language: str = "en") -> List[IPIPItem]:
+        """Returns the 50 items for "en", "ar" or "fr" in order with factor and reverse key."""
+        if language not in IPIP_50_BANKS:
+            raise ValueError(f"language must be one of {tuple(IPIP_50_BANKS)}.")
         return [
             IPIPItem(item_id=idx, factor=factor, reverse_scored=rev, prompt=text)
-            for idx, (text, factor, rev) in enumerate(IPIP_50_ITEMS, start=1)
+            for idx, (text, factor, rev) in enumerate(IPIP_50_BANKS[language], start=1)
         ]
 
     @classmethod
-    def score_responses(cls, responses: Dict[int, int]) -> Dict[str, object]:
-        """Scores 1..5 Likert answers across all 50 IPIP items with reverse-key inversion."""
-        bank = cls.build_50_item_bank()
+    def score_responses(cls, responses: Dict[int, int], language: str = "en") -> Dict[str, object]:
+        """Scores 1..5 Likert answers across all 50 IPIP items with reverse-key inversion.
+        The Arabic bank keys items 3 and 45 differently, so pass the language answered in."""
+        bank = cls.build_50_item_bank(language)
         if len(responses) != 50:
             raise ValueError(f"Expected 50 Likert responses (1..5), received {len(responses)}.")
 

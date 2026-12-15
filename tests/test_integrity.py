@@ -38,8 +38,12 @@ class TestRepositoryIntegrity(unittest.TestCase):
         self.assertTrue(os.path.isfile(html_path))
         with open(html_path, "r", encoding="utf-8") as f:
             html = f.read()
-        self.assertIn("EU AI Act", html)
         self.assertIn("consent-checkbox", html)
+        with open(os.path.join(PROJECT_ROOT, "web", "i18n.js"), "r", encoding="utf-8") as f:
+            texts = f.read()
+        self.assertIn("EU AI Act", texts)
+        for code in ("ar", "fr", "en"):
+            self.assertIn(f"  {code}: {{", texts)
 
 
 class TestEthicsConsentAndSignals(unittest.TestCase):
@@ -110,6 +114,19 @@ class TestHypothesesAndIPIP50(unittest.TestCase):
         self.assertEqual(scored["factor_averages_1_to_5"]["E"], 3.0)
         self.assertEqual(scored["factor_averages_1_to_5"]["S"], 1.8)
         self.assertIn("reflection_prompt", scored)
+
+    def test_arabic_and_french_ipip_banks(self):
+        ar = IPIPBigFiveQuestionnaire.build_50_item_bank("ar")
+        fr = IPIPBigFiveQuestionnaire.build_50_item_bank("fr")
+        en = IPIPBigFiveQuestionnaire.build_50_item_bank("en")
+        self.assertEqual(len(ar), 50)
+        self.assertEqual(len(fr), 50)
+        # French keeps Goldberg's keys; Arabic items 3 and 45 are substitutes keyed in reverse.
+        self.assertEqual([(i.factor, i.reverse_scored) for i in fr], [(i.factor, i.reverse_scored) for i in en])
+        differs = [i.item_id for i, e in zip(ar, en) if (i.factor, i.reverse_scored) != (e.factor, e.reverse_scored)]
+        self.assertEqual(differs, [3, 45])
+        with self.assertRaises(ValueError):
+            IPIPBigFiveQuestionnaire.build_50_item_bank("de")
 
 
 if __name__ == "__main__":
