@@ -1,7 +1,6 @@
 """Write tests/fixtures/web_cases.json from the Python engine.
 
-web/cues.js and web/ipip.js are tested against it, so the page gives the same
-estimates and scores as core.py. Run: PYTHONPATH=src python scripts/make_fixtures.py
+web/cues.js is tested against it, so the page gives the same estimates as core.py. Run: PYTHONPATH=src python scripts/make_fixtures.py
 """
 
 from __future__ import annotations
@@ -13,7 +12,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.join(ROOT, "src"))
 
-from emotion_ai import BlendshapeCueEstimator, IPIPBigFiveQuestionnaire  # noqa: E402
+from emotion_ai import BlendshapeCueEstimator  # noqa: E402
 
 FIXTURE = os.path.join(ROOT, "tests", "fixtures", "web_cases.json")
 
@@ -52,18 +51,12 @@ def build() -> dict:
             "estimate_mixed": E.estimate(E.summarize(sequence, 2.0)),
         })
     empty = E.summarize([None, None], 1.0)
+    closed = E.cue_frame({"eyeBlinkLeft": 0.9, "eyeBlinkRight": 0.9})
+    opened = E.cue_frame({})
+    heavy = E.summarize([closed] * 20 + [opened] * 40 + [None] * 5, 60.0)
 
-    Q = IPIPBigFiveQuestionnaire
-    answer_sets = {
-        "all_fives": {i: 5 for i in range(1, 51)},
-        "all_threes": {i: 3 for i in range(1, 51)},
-        "pattern": {i: (i * 7) % 5 + 1 for i in range(1, 51)},
-    }
-    ipip = {f"{name}_{lang}": {"language": lang, "answers": {str(k): v for k, v in ans.items()},
-                               "result": Q.score_responses(ans, lang)}
-            for name, ans in answer_sets.items() for lang in ("en", "ar", "fr")}
     return {"baseline": baseline, "cues": cases, "empty": {"summary": empty, "estimate": E.estimate(empty)},
-            "ipip": ipip}
+            "heavy_eyes": {"closed": closed, "opened": opened, "summary": heavy, "estimate": E.estimate(heavy)}}
 
 
 def render() -> str:

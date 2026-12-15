@@ -29,11 +29,6 @@ video { width: 100%; border-radius: 10px; background: #000; aspect-ratio: 4 / 3;
 .help { border: 1px solid var(--calm); background: rgba(167, 243, 208, 0.08); border-radius: 10px; padding: 4px 14px; margin-top: 12px; }
 details { margin-top: 14px; }
 summary { cursor: pointer; color: var(--accent); }
-.item { border: 0; border-bottom: 1px solid var(--line); padding: 10px 0; margin: 0; }
-.item legend { padding: 0; font-weight: 500; }
-.scale { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
-.scale label { display: flex; gap: 6px; align-items: center; }
-#ipip-score { margin-top: 14px; }
 .muted { color: var(--muted); }
 .warn { color: var(--warn); }
 footer { padding-bottom: 28px; font-size: 0.85rem; }
@@ -43,3 +38,8 @@ button.lang { min-height: 36px; padding: 6px 12px; font-size: 0.9rem; }
 button.lang[aria-pressed="true"] { background: var(--accent); color: #0f172a; border-color: var(--accent); font-weight: 700; }
 [dir="rtl"] body, html[dir="rtl"] { font-family: system-ui, "Segoe UI", Tahoma, "Noto Naskh Arabic", sans-serif; }
 p:empty { display: none; }
+
+h3.small { font-size: 0.95rem; margin: 14px 0 4px; }
+.eyes { margin: 0; padding-inline-start: 18px; font-size: 0.9rem; }
+.refs { font-size: 0.85rem; padding-inline-start: 18px; }
+.refs li { margin-bottom: 4px; }

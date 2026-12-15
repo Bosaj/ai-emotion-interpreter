@@ -9,13 +9,16 @@ Core ethical multimodal interpretation engine for ai-emotion-interpreter:
   + multimodal timeline aggregation.
 - #3 / #10 (v0.3 interpret): Probabilistic cue-to-hypothesis engine with calibrated confidence
   and AT LEAST TWO alternative non-emotional / situational explanations.
-- #4 / #11 (v0.4 UI): Reflective prompt generator + validated 50-item IPIP Big Five inventory.
+- Camera page model: rule-based face and eye cues from published research, kept in
+  cue_model.json (see docs/MODEL.md). The personality questionnaire was removed in 0.6.
 """
 
 from __future__ import annotations
 
 import cmath
+import json
 import math
+import os
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -270,267 +273,17 @@ class CueHypothesisEngine:
         )
 
 
-@dataclass(frozen=True)
-class IPIPItem:
-    item_id: int
-    factor: str  # "E" | "A" | "C" | "S" | "I"
-    reverse_scored: bool
-    prompt: str
-
-
-# Goldberg's 50-item IPIP Big-Five Factor Markers, verbatim, with the official
-# scoring key (https://ipip.ori.org/New_IPIP-50-item-scale.htm). The IPIP is in
-# the public domain. Factor 4 is keyed as Emotional Stability (high = calmer).
-IPIP_50_ITEMS: Tuple[Tuple[str, str, bool], ...] = (
-    ("Am the life of the party.", "E", False),
-    ("Feel little concern for others.", "A", True),
-    ("Am always prepared.", "C", False),
-    ("Get stressed out easily.", "S", True),
-    ("Have a rich vocabulary.", "I", False),
-    ("Don't talk a lot.", "E", True),
-    ("Am interested in people.", "A", False),
-    ("Leave my belongings around.", "C", True),
-    ("Am relaxed most of the time.", "S", False),
-    ("Have difficulty understanding abstract ideas.", "I", True),
-    ("Feel comfortable around people.", "E", False),
-    ("Insult people.", "A", True),
-    ("Pay attention to details.", "C", False),
-    ("Worry about things.", "S", True),
-    ("Have a vivid imagination.", "I", False),
-    ("Keep in the background.", "E", True),
-    ("Sympathize with others' feelings.", "A", False),
-    ("Make a mess of things.", "C", True),
-    ("Seldom feel blue.", "S", False),
-    ("Am not interested in abstract ideas.", "I", True),
-    ("Start conversations.", "E", False),
-    ("Am not interested in other people's problems.", "A", True),
-    ("Get chores done right away.", "C", False),
-    ("Am easily disturbed.", "S", True),
-    ("Have excellent ideas.", "I", False),
-    ("Have little to say.", "E", True),
-    ("Have a soft heart.", "A", False),
-    ("Often forget to put things back in their proper place.", "C", True),
-    ("Get upset easily.", "S", True),
-    ("Do not have a good imagination.", "I", True),
-    ("Talk to a lot of different people at parties.", "E", False),
-    ("Am not really interested in others.", "A", True),
-    ("Like order.", "C", False),
-    ("Change my mood a lot.", "S", True),
-    ("Am quick to understand things.", "I", False),
-    ("Don't like to draw attention to myself.", "E", True),
-    ("Take time out for others.", "A", False),
-    ("Shirk my duties.", "C", True),
-    ("Have frequent mood swings.", "S", True),
-    ("Use difficult words.", "I", False),
-    ("Don't mind being the center of attention.", "E", False),
-    ("Feel others' emotions.", "A", False),
-    ("Follow a schedule.", "C", False),
-    ("Get irritated easily.", "S", True),
-    ("Spend time reflecting on things.", "I", False),
-    ("Am quiet around strangers.", "E", True),
-    ("Make people feel at ease.", "A", False),
-    ("Am exacting in my work.", "C", False),
-    ("Often feel blue.", "S", True),
-    ("Am full of ideas.", "I", False),
-)
-
-
-# Arabic IPIP-50 used by Zeinoun, Daouk-Öyry, Choueiri & van de Vijver (2017),
-# Journal of Personality and Social Psychology 113(3), 453-465, as published at
-# https://ipip.ori.org/ArabicBigFiveFactorMarkers2.htm. Items 3, 26 and 45 replace
-# Goldberg's originals with other IPIP items, so their keys differ from English.
-IPIP_50_ARABIC: Tuple[Tuple[str, str, bool], ...] = (
-    ('أنا ممتع في الحفلات و المناسبات', "E", False),
-    ('أشعر بالقليل من الإهتمام تجاه الآخرين', "A", True),
-    ('أؤجل القرارات', "C", True),
-    ('أشعر بالضغط النفسي بسهولة', "S", True),
-    ('لدي الكثير من الكلمات و المفردات', "I", False),
-    ('لا أتكلم كثيرا', "E", True),
-    ('أنا مهتم بالناس', "A", False),
-    ('أضع ممتلكاتي/ أشيائي بدون نظام', "C", True),
-    ('أشعر بالراحة النفسية معظم الوقت', "S", False),
-    ('أجد صعوبة في فهم الأفكار العميقة/المجردة', "I", True),
-    ('أشعر بالارتياح مع الآخرين', "E", False),
-    ('أنا أهين الآخرين', "A", True),
-    ('أهتم بالتفاصيل', "C", False),
-    ('أقلق تجاه بعض الأمور', "S", True),
-    ('عندي خيال واسع', "I", False),
-    ('لا أحب أن أكون موضع الإنتباه', "E", True),
-    ('أتعاطف مع مشاعر الآخرين', "A", False),
-    ('أسبب الفوضى من حولي', "C", True),
-    ('نادرا ما أشعر بالحزن', "S", False),
-    ('ليس لدي اهتمام بالأفكار العميقة/ المجردة', "I", True),
-    ('أبادر/أبدأ الحديث مع الآخرين', "E", False),
-    ('ليس لدي اهتمام بمشاكل الآخرين', "A", True),
-    ('أنجز الأشغال فورا', "C", False),
-    ('أنزعج بسهولة', "S", True),
-    ('عندي أفكار ممتازة', "I", False),
-    ('أكبت مشاعري', "E", True),
-    ('أنا طيب القلب', "A", False),
-    ('غالبا ما أنسى أن أرجع الأشياء إلى مكانها الصحيح', "C", True),
-    ('أشعر بالانزعاج بسرعة', "S", True),
-    ('ليس لدي خيال واسع', "I", True),
-    ('أتحدث مع الكثير من الناس في الحفلات و المناسبات', "E", False),
-    ('ليس لدي اهتمام حقيقي بالآخرين', "A", True),
-    ('أحب النظام', "C", False),
-    ('كثيرا ما أغير مزاجي', "S", True),
-    ('أفهم الأشياء بسرعة', "I", False),
-    ('لا أحب لفت الأنظار إلى نفسي', "E", True),
-    ('أخصص/ أفرّغ بعضا من وقتي لأكون مع الآخرين', "A", False),
-    ('أتفادى واجباتي', "C", True),
-    ('كثيرا ما يتغير مزاجي بسرعة', "S", True),
-    ('أستخدم كلمات (مفردات) صعبة', "I", False),
-    ('لا أمانع أن أكون مركز الاهتمام', "E", False),
-    ('أشعر بأحاسيس الآخرين', "A", False),
-    ('ألتزم بجدول أعمال', "C", False),
-    ('أشعر بالغضب بسهولة', "S", True),
-    ('أتجنب المناقشات الفلسفية', "I", True),
-    ('أكون صامتا حول الغرباء', "E", True),
-    ('أُشعر الآخرين من حولي بالراحة', "A", False),
-    ('أنا دقيق و صارم في عملي', "C", False),
-    ('كثيرا ما أشعر بالحزن', "S", True),
-    ('أنا مفعم بالأفكار', "I", False),
-)
-
-# French: no published French version of the 50 markers exists on the IPIP site,
-# so this is the project's own unofficial translation of Goldberg's English items
-# (same order and keys). It has not been validated.
-IPIP_50_FRENCH: Tuple[Tuple[str, str, bool], ...] = tuple(
-    (text, factor, rev) for text, (_, factor, rev) in zip((
-        "Je suis l'âme de la fête.",
-        'Je me soucie peu des autres.',
-        'Je suis toujours prêt(e).',
-        'Je suis facilement stressé(e).',
-        "J'ai un vocabulaire riche.",
-        'Je ne parle pas beaucoup.',
-        "Je m'intéresse aux gens.",
-        'Je laisse traîner mes affaires.',
-        'Je suis détendu(e) la plupart du temps.',
-        "J'ai du mal à comprendre les idées abstraites.",
-        "Je me sens à l'aise avec les gens.",
-        "J'insulte les gens.",
-        'Je fais attention aux détails.',
-        'Je me fais du souci.',
-        "J'ai une imagination débordante.",
-        'Je reste en retrait.',
-        'Je compatis aux sentiments des autres.',
-        'Je mets le désordre dans les choses.',
-        "J'ai rarement le cafard.",
-        "Les idées abstraites ne m'intéressent pas.",
-        "J'engage la conversation.",
-        "Les problèmes des autres ne m'intéressent pas.",
-        'Je fais les corvées tout de suite.',
-        'Je suis facilement perturbé(e).',
-        "J'ai d'excellentes idées.",
-        "J'ai peu de choses à dire.",
-        "J'ai le cœur tendre.",
-        "J'oublie souvent de remettre les choses à leur place.",
-        'Je suis facilement contrarié(e).',
-        "Je n'ai pas beaucoup d'imagination.",
-        'Je parle à beaucoup de personnes différentes dans les soirées.',
-        "Les autres ne m'intéressent pas vraiment.",
-        "J'aime l'ordre.",
-        "Je change souvent d'humeur.",
-        'Je comprends vite.',
-        "Je n'aime pas attirer l'attention sur moi.",
-        'Je prends du temps pour les autres.',
-        'Je me dérobe à mes obligations.',
-        "J'ai de fréquentes sautes d'humeur.",
-        "J'utilise des mots difficiles.",
-        "Cela ne me dérange pas d'être le centre de l'attention.",
-        'Je ressens les émotions des autres.',
-        'Je suis un emploi du temps.',
-        "Je m'irrite facilement.",
-        'Je passe du temps à réfléchir sur les choses.',
-        'Je suis silencieux(se) avec les inconnus.',
-        "Je mets les gens à l'aise.",
-        'Je suis exigeant(e) dans mon travail.',
-        "J'ai souvent le cafard.",
-        "Je déborde d'idées.",
-    ), IPIP_50_ITEMS)
-)
-
-IPIP_50_BANKS: Dict[str, Tuple[Tuple[str, str, bool], ...]] = {
-    "en": IPIP_50_ITEMS,
-    "ar": IPIP_50_ARABIC,
-    "fr": IPIP_50_FRENCH,
-}
-
-
-class IPIPBigFiveQuestionnaire:
-    """
-    #4 & #11 (v0.4 UI): Goldberg's public-domain 50-item IPIP Big-Five Factor Markers
-    (10 items per factor) with the official keying, paired with a reflective prompt.
-    Averages are raw 1..5 scores; no population norms are applied.
-    """
-
-    FACTORS = ("E", "A", "C", "S", "I")
-    FACTOR_NAMES = {
-        "E": "Extraversion",
-        "A": "Agreeableness",
-        "C": "Conscientiousness",
-        "S": "Emotional Stability",
-        "I": "Intellect / Imagination",
-    }
-    SOURCE_URL = "https://ipip.ori.org/New_IPIP-50-item-scale.htm"
-
-    @classmethod
-    def build_50_item_bank(cls, language: str = "en") -> List[IPIPItem]:
-        """Returns the 50 items for "en", "ar" or "fr" in order with factor and reverse key."""
-        if language not in IPIP_50_BANKS:
-            raise ValueError(f"language must be one of {tuple(IPIP_50_BANKS)}.")
-        return [
-            IPIPItem(item_id=idx, factor=factor, reverse_scored=rev, prompt=text)
-            for idx, (text, factor, rev) in enumerate(IPIP_50_BANKS[language], start=1)
-        ]
-
-    @classmethod
-    def score_responses(cls, responses: Dict[int, int], language: str = "en") -> Dict[str, object]:
-        """Scores 1..5 Likert answers across all 50 IPIP items with reverse-key inversion.
-        The Arabic bank keys items 3 and 45 differently, so pass the language answered in."""
-        bank = cls.build_50_item_bank(language)
-        if len(responses) != 50:
-            raise ValueError(f"Expected 50 Likert responses (1..5), received {len(responses)}.")
-
-        totals: Dict[str, List[int]] = {f: [] for f in cls.FACTORS}
-        for item in bank:
-            val = responses.get(item.item_id)
-            if val not in (1, 2, 3, 4, 5):
-                raise ValueError(f"Item {item.item_id} score must be 1..5, got {val}.")
-            scored = (6 - val) if item.reverse_scored else val
-            totals[item.factor].append(scored)
-
-        averages = {f: round(sum(scores) / len(scores), 2) for f, scores in totals.items()}
-        top_factor = max(averages.items(), key=lambda kv: kv[1])[0]
-        return {
-            "factor_averages_1_to_5": averages,
-            "reflection_prompt": (
-                f"Your self-reported {cls.FACTOR_NAMES[top_factor]} averaged {averages[top_factor]}/5.0. "
-                "How did that trait shape how you experienced today's communication moments?"
-            ),
-        }
-
-
 # Facial cue estimator for the camera page (web/cues.js is a line-by-line port).
-# Inputs are MediaPipe Face Landmarker blendshape scores (0..1). Each cue mirrors a
-# FACS action unit; the estimates are rough heuristics, not validated detectors.
-CUE_SOURCES: Dict[str, Tuple[str, ...]] = {
-    "au1_inner_brow_raise": ("browInnerUp",),
-    "au4_brow_lower": ("browDownLeft", "browDownRight"),
-    "au6_cheek_raise": ("cheekSquintLeft", "cheekSquintRight"),
-    "au7_lid_tighten": ("eyeSquintLeft", "eyeSquintRight"),
-    "au9_nose_wrinkle": ("noseSneerLeft", "noseSneerRight"),
-    "au10_upper_lip_raise": ("mouthUpperUpLeft", "mouthUpperUpRight"),
-    "au12_smile": ("mouthSmileLeft", "mouthSmileRight"),
-    "au15_lip_corner_down": ("mouthFrownLeft", "mouthFrownRight"),
-    "au24_lip_press": ("mouthPressLeft", "mouthPressRight"),
-    "au43_eyes_closed": ("eyeBlinkLeft", "eyeBlinkRight"),
-    "gaze_down": ("eyeLookDownLeft", "eyeLookDownRight"),
-    "eyes_wide": ("eyeWideLeft", "eyeWideRight"),
-}
-CUE_LEVELS = (("not seen", 0.0), ("slight", 0.15), ("clear", 0.35))
-CUE_CONFIDENCE_CAP = 0.78
-BLINK_CLOSED = 0.5
+# The rules, thresholds and sources live in cue_model.json, which the page also uses.
+_MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cue_model.json")
+with open(_MODEL_PATH, encoding="utf-8") as _fh:
+    CUE_MODEL: Dict[str, object] = json.load(_fh)
+
+CUE_SOURCES: Dict[str, Tuple[str, ...]] = {k: tuple(v) for k, v in CUE_MODEL["blendshapes"].items()}
+CUE_LEVELS = tuple((name, float(floor)) for name, floor in CUE_MODEL["levels"])
+CUE_CONFIDENCE_CAP = float(CUE_MODEL["confidence_cap"])
+BLINK_CLOSED = float(CUE_MODEL["blink_closed"])
+PERCLOS_CLOSED = float(CUE_MODEL["perclos_closed"])
 
 
 def _clamp01(x: float) -> float:
@@ -540,10 +293,11 @@ def _clamp01(x: float) -> float:
 class BlendshapeCueEstimator:
     """
     Turns per-frame face blendshapes into rough, uncalibrated estimates of how much a
-    face *looks* pained, sad or tense. Pain follows the Prkachin-Solomon PSPI action
-    units (4, 6/7, 9/10, 43); sadness follows the EMFACS 1+4+15 pattern; tension uses
-    4+7+24. A smile (AU12) damps all three, because a smile also raises AU6/AU7.
-    Facial movement is not a reliable signal of inner feeling (Barrett et al., 2019).
+    face *looks* pained, sad, tense or tired. Pain follows the Prkachin-Solomon PSPI
+    action units (4, 6/7, 9/10, 43); sadness the EMFACS 1+4+15 pattern; tension 4+7+24;
+    tiredness PERCLOS (eyes at least 80% closed). A smile (AU12) damps the first three,
+    because a smile also raises AU6/AU7. Facial movement is not a reliable signal of
+    inner feeling (Barrett et al., 2019). Rules: cue_model.json.
     """
 
     @staticmethod
@@ -562,7 +316,8 @@ class BlendshapeCueEstimator:
         if window_sec <= 0:
             raise ValueError("window_sec must be positive.")
         seen = [f for f in frames if f is not None]
-        summary: Dict[str, float] = {"frames": float(len(frames)), "coverage": 0.0, "blinks_per_min": 0.0}
+        summary: Dict[str, float] = {"frames": float(len(frames)), "coverage": 0.0, "blinks_per_min": 0.0,
+                                     "perclos": 0.0}
         for cue in CUE_SOURCES:
             summary[cue] = 0.0
         if not seen:
@@ -577,6 +332,7 @@ class BlendshapeCueEstimator:
                 blinks += 1
             closed = now_closed
         summary["blinks_per_min"] = round(blinks * 60.0 / window_sec, 2)
+        summary["perclos"] = round(sum(1 for f in seen if f["au43_eyes_closed"] >= PERCLOS_CLOSED) / len(seen), 4)
         return summary
 
     @staticmethod
@@ -590,22 +346,24 @@ class BlendshapeCueEstimator:
     @classmethod
     def estimate(cls, summary: Dict[str, float]) -> Dict[str, object]:
         s = summary
-        damp = 1.0 - 0.6 * _clamp01(s["au12_smile"])
-        raw = {
-            "pain": (s["au4_brow_lower"] + max(s["au6_cheek_raise"], s["au7_lid_tighten"])
-                     + max(s["au9_nose_wrinkle"], s["au10_upper_lip_raise"]) + s["au43_eyes_closed"]) / 4.0,
-            "sad": (s["au1_inner_brow_raise"] + s["au4_brow_lower"] + s["au15_lip_corner_down"]) / 3.0,
-            "tense": (s["au4_brow_lower"] + s["au7_lid_tighten"] + s["au24_lip_press"]) / 3.0,
-        }
+        smile_cfg = CUE_MODEL["smile"]
+        damp = 1.0 - float(smile_cfg["damp"]) * _clamp01(s[smile_cfg["cue"]])
         coverage = _clamp01(s["coverage"])
         estimates = []
-        for key, val in raw.items():
-            score = round(_clamp01(val * damp), 3)
+        strong = False
+        for key, rule in CUE_MODEL["estimates"].items():
+            terms = rule["terms"]
+            val = sum(max(s[c] for c in term) for term in terms) / len(terms)
+            if rule["smile_damped"]:
+                val *= damp
+            score = round(_clamp01(val), 3)
             level = cls._level(score)
             strength = _clamp01((score - CUE_LEVELS[1][1]) / (CUE_LEVELS[2][1] - CUE_LEVELS[1][1]))
             confidence = 0.0 if level == "not seen" else round(
                 min(CUE_CONFIDENCE_CAP, (0.3 + 0.5 * strength) * coverage), 2)
             estimates.append({"key": key, "score": score, "level": level, "confidence": confidence})
-        smile = round(_clamp01(s["au12_smile"]), 3)
-        strong = coverage >= 0.6 and any(e["level"] == "clear" for e in estimates)
-        return {"estimates": estimates, "smile": smile, "coverage": round(coverage, 2), "strong_signal": strong}
+            if rule["help_trigger"] and level == "clear":
+                strong = True
+        smile = round(_clamp01(s[smile_cfg["cue"]]), 3)
+        return {"estimates": estimates, "smile": smile, "coverage": round(coverage, 2),
+                "strong_signal": coverage >= 0.6 and strong}

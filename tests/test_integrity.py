@@ -4,7 +4,6 @@ Covers:
 - #1 / #8 (v0.1): Consent-gated Face Mesh blink frequency & local dashboard UI
 - #2 / #9 (v0.2): Spectral FFT vocal pitch & energy analyzer + multimodal timeline
 - #3 / #10 (v0.3): Probabilistic cue-to-hypothesis engine with >= 2 alternative explanations & EU AI Act guardrails
-- #4 / #11 (v0.4): Validated 50-item IPIP Big Five reflection questionnaire
 Author: @Bosaj
 """
 
@@ -23,7 +22,6 @@ from emotion_ai import (  # noqa: E402
     ConsentGuardError,
     CueHypothesisEngine,
     FacialMeshTracker,
-    IPIPBigFiveQuestionnaire,
     MultimodalTimeline,
     ObservableCueFrame,
     PolicyViolationError,
@@ -72,8 +70,8 @@ class TestEthicsConsentAndSignals(unittest.TestCase):
         self.assertGreater(audio_res["vocal_energy_db"], -20.0)
 
 
-class TestHypothesesAndIPIP50(unittest.TestCase):
-    """Tests #3, #4, #10, #11: Calibrated alternative explanations and 50-item IPIP scoring."""
+class TestHypotheses(unittest.TestCase):
+    """Tests #3, #10: Calibrated alternative explanations."""
 
     def test_cue_hypothesis_returns_alternatives_and_capped_confidence(self):
         consent = ConsentContext("u-reflect", consent_granted=True, purpose="self_reflection")
@@ -96,37 +94,6 @@ class TestHypothesesAndIPIP50(unittest.TestCase):
         self.assertLessEqual(report.calibrated_confidence, 0.78)
         self.assertGreaterEqual(len(report.alternative_explanations), 2)
         self.assertIn("Barrett et al.", report.disclaimer)
-
-    def test_50_item_ipip_questionnaire_scoring(self):
-        bank = IPIPBigFiveQuestionnaire.build_50_item_bank()
-        self.assertEqual(len(bank), 50)
-        self.assertEqual(bank[0].prompt, "Am the life of the party.")
-        self.assertEqual(bank[49].prompt, "Am full of ideas.")
-        for factor in IPIPBigFiveQuestionnaire.FACTORS:
-            self.assertEqual(sum(1 for item in bank if item.factor == factor), 10)
-        responses = {item.item_id: 5 for item in bank}
-        scored = IPIPBigFiveQuestionnaire.score_responses(responses)
-        # Answering 5 everywhere: forward items score 5, reverse items score 1.
-        for factor, val in scored["factor_averages_1_to_5"].items():
-            items = [i for i in bank if i.factor == factor]
-            expected = round(sum(1 if i.reverse_scored else 5 for i in items) / len(items), 2)
-            self.assertEqual(val, expected)
-        self.assertEqual(scored["factor_averages_1_to_5"]["E"], 3.0)
-        self.assertEqual(scored["factor_averages_1_to_5"]["S"], 1.8)
-        self.assertIn("reflection_prompt", scored)
-
-    def test_arabic_and_french_ipip_banks(self):
-        ar = IPIPBigFiveQuestionnaire.build_50_item_bank("ar")
-        fr = IPIPBigFiveQuestionnaire.build_50_item_bank("fr")
-        en = IPIPBigFiveQuestionnaire.build_50_item_bank("en")
-        self.assertEqual(len(ar), 50)
-        self.assertEqual(len(fr), 50)
-        # French keeps Goldberg's keys; Arabic items 3 and 45 are substitutes keyed in reverse.
-        self.assertEqual([(i.factor, i.reverse_scored) for i in fr], [(i.factor, i.reverse_scored) for i in en])
-        differs = [i.item_id for i, e in zip(ar, en) if (i.factor, i.reverse_scored) != (e.factor, e.reverse_scored)]
-        self.assertEqual(differs, [3, 45])
-        with self.assertRaises(ValueError):
-            IPIPBigFiveQuestionnaire.build_50_item_bank("de")
 
 
 if __name__ == "__main__":

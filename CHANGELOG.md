@@ -4,6 +4,17 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-15
+### Changed
+- The page is camera-only: the personality questionnaire is gone.
+- The cue rules moved into one model file, `src/emotion_ai/cue_model.json`, read by both `core.py` and the page, with the research behind each rule. `docs/MODEL.md` explains it and lists the sources.
+
+### Added
+- A "tired" estimate from PERCLOS (eyes at least 80% closed) over the last minute, and an eye-pattern panel (gaze down, blink rate, share of time with eyes nearly closed). Tiredness does not trigger the help note.
+
+### Removed
+- `IPIPBigFiveQuestionnaire`, its English, Arabic and French item banks, `web/ipip.js` and their tests.
+
 ## [0.6.0] - 2026-12-15
 ### Added
 - The whole page in Arabic (right to left), French and English, with a language switcher; the choice is kept in the browser (`web/i18n.js`).

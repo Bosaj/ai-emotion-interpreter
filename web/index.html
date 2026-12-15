@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Face cue reflection: a rough, on-device estimate of whether a face looks pained, sad or tense, plus the public-domain IPIP-50 personality self-check, in Arabic, French and English. Not a diagnosis." />
+  <meta name="description" content="Face cue reflection: a rough, on-device estimate of whether a face looks pained, sad, tense or tired, from face and eye movements, in Arabic, French and English. Not a diagnosis." />
   <title>Face Cue Reflection · on-device, not a diagnosis</title>
   <link rel="stylesheet" href="styles.css" />
   <script type="module" src="app.js"></script>
@@ -35,6 +35,8 @@
           <p id="coverage" class="muted"></p>
           <div id="estimates"></div>
           <p id="extras" class="muted"></p>
+          <h3 class="small" data-t="eyesHead"></h3>
+          <ul id="eye-lines" class="muted eyes"></ul>
         </div>
       </div>
       <div id="help" class="help" role="note" hidden>
@@ -45,22 +47,15 @@
         <summary data-t="detailsSummary"></summary>
         <ul id="sources"></ul>
         <p data-t="method"></p>
+        <p class="muted" data-t="blinkNote"></p>
+        <h3 class="small" data-t="sourcesHead"></h3>
+        <ul id="research" class="refs"></ul>
+        <p class="muted" data-t="datasetsNote"></p>
         <p data-t="alternatives"></p>
         <p data-t="neutralTip"></p>
       </details>
     </section>
 
-    <section class="card" aria-labelledby="ipip-h">
-      <h2 id="ipip-h" data-t="ipipHead"></h2>
-      <p class="muted"><span data-t="ipipIntro"></span> <a href="https://ipip.ori.org/New_IPIP-50-item-scale.htm" rel="noopener noreferrer" target="_blank" dir="ltr" data-t="ipipSourceLabel"></a></p>
-      <p class="muted" data-t="ipipVersion"></p>
-      <p class="muted" data-t="startsWithI"></p>
-      <div id="ipip-form">
-        <div id="ipip-items"></div>
-        <button id="ipip-score" type="button" data-t="score"></button>
-      </div>
-      <div id="ipip-result" aria-live="polite"></div>
-    </section>
   </main>
   <footer class="wrap"><p class="muted" data-t="footer"></p></footer>
 </body>
