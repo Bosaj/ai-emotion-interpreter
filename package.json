@@ -1,9 +1,9 @@
 {
   "name": "ai-emotion-interpreter-web",
-  "version": "0.5.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
-  "description": "On-device camera cue page and IPIP-50 self-check for ai-emotion-interpreter (static site in web/).",
+  "description": "On-device camera cue page for ai-emotion-interpreter (static site in web/).",
   "scripts": {
     "test": "node --test tests/*.test.mjs"
   },

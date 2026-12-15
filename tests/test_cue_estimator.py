@@ -66,6 +66,25 @@ class TestCueEstimator(unittest.TestCase):
         frames = ([open_f] * 5 + [shut] * 2) * 3
         self.assertEqual(BlendshapeCueEstimator.summarize(frames, 6.0)["blinks_per_min"], 30.0)
 
+    def test_heavy_eyes_read_as_tired_without_triggering_help(self):
+        shut = BlendshapeCueEstimator.cue_frame({"eyeBlinkLeft": 0.9, "eyeBlinkRight": 0.9})
+        open_ = BlendshapeCueEstimator.cue_frame({})
+        summary = BlendshapeCueEstimator.summarize([shut] * 20 + [open_] * 40, 60.0)
+        self.assertAlmostEqual(summary["perclos"], 0.3333, places=4)
+        r = BlendshapeCueEstimator.estimate(summary)
+        tired = by_key(r)["tired"]
+        self.assertEqual(tired["level"], "slight")
+        self.assertFalse(r["strong_signal"])
+
+    def test_model_file_lists_a_source_for_every_estimate(self):
+        from emotion_ai.core import CUE_MODEL
+
+        for key, rule in CUE_MODEL["estimates"].items():
+            self.assertIn(rule["source"], CUE_MODEL["sources"], key)
+            for term in rule["terms"]:
+                for cue in term:
+                    self.assertTrue(cue in CUE_MODEL["blendshapes"] or cue == "perclos", cue)
+
 
 if __name__ == "__main__":
     unittest.main()

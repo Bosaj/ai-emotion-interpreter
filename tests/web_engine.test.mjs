@@ -1,10 +1,9 @@
-// The page's estimator and questionnaire must agree with core.py.
+// The page's estimator must agree with core.py.
 // Fixtures: scripts/make_fixtures.py.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { CueWindow, cueFrame, estimate, summarize, toShapeMap } from '../web/cues.js';
-import { IPIP, scoreResponses } from '../web/ipip.js';
+import { CueWindow, MODEL, cueFrame, estimate, summarize, toShapeMap } from '../web/cues.js';
 import { pyRound } from '../web/pyround.js';
 
 const fx = JSON.parse(readFileSync(new URL('./fixtures/web_cases.json', import.meta.url)));
@@ -42,14 +41,17 @@ test('rolling window drops old frames', () => {
   assert.equal(w.summary().coverage, 1);
 });
 
-test('IPIP banks have 50 items in each language and scoring matches Python', () => {
-  for (const lang of ['en', 'ar', 'fr']) assert.equal(IPIP.banks[lang].length, 50);
-  assert.equal(IPIP.banks.en[0].text, 'Am the life of the party.');
-  assert.equal(IPIP.banks.ar[2].reverse, true);
-  assert.equal(IPIP.banks.fr[2].reverse, false);
-  for (const c of Object.values(fx.ipip)) assert.deepEqual(scoreResponses(c.answers, c.language), c.result);
-  assert.throws(() => scoreResponses(fx.ipip.all_fives_en.answers, 'de'), /language/);
-  assert.throws(() => scoreResponses({ 1: 5 }), /Expected 50/);
+test('heavy eyes give a tiredness estimate that matches Python', () => {
+  const h = fx.heavy_eyes;
+  assert.deepEqual(cueFrame({ eyeBlinkLeft: 0.9, eyeBlinkRight: 0.9 }), h.closed);
+  const seq = [...Array(20).fill(h.closed), ...Array(40).fill(h.opened), ...Array(5).fill(null)];
+  assert.deepEqual(summarize(seq, 60), h.summary);
+  assert.deepEqual(estimate(h.summary), h.estimate);
+});
+
+test('the model names a published source for every estimate', () => {
+  for (const [key, rule] of Object.entries(MODEL.estimates)) assert.ok(MODEL.sources[rule.source], key);
+  assert.deepEqual(Object.keys(MODEL.estimates), ['pain', 'sad', 'tense', 'tired']);
 });
 
 test('pyRound follows Python on ties', () => {

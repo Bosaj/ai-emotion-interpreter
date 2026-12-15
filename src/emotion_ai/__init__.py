@@ -1,8 +1,7 @@
 """
 ai-emotion-interpreter: Consent-gated, EU AI Act compliant multimodal cue
 analyzer presenting observable facial/gaze/voice signals with calibrated confidence
-and alternative explanations (never definitive emotion verdicts) plus Goldberg's
-public-domain 50-item IPIP Big-Five Factor Markers.
+and alternative explanations (never definitive emotion verdicts).
 """
 
 from .core import (
@@ -12,7 +11,6 @@ from .core import (
     ConsentGuardError,
     CueHypothesisEngine,
     FacialMeshTracker,
-    IPIPBigFiveQuestionnaire,
     MultimodalTimeline,
     ObservableCueFrame,
     PolicyViolationError,
@@ -27,8 +25,7 @@ __all__ = [
     "AudioSpectralAnalyzer",
     "MultimodalTimeline",
     "CueHypothesisEngine",
-    "IPIPBigFiveQuestionnaire",
     "BlendshapeCueEstimator",
 ]
 
-__version__ = "0.5.0"
+__version__ = "0.7.0"

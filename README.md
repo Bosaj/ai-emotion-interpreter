@@ -27,7 +27,7 @@ Research (Barrett et al., 2019, "Emotional Expressions Reconsidered") shows that
 1. Capture: webcam + microphone in the browser, processed locally; nothing is uploaded by default.
 2. Signals: facial action units, gaze, blink rate, head pose, posture, voice pitch and energy.
 3. Interpretation: cue to possible-emotion mapping with confidence and at least two alternative explanations.
-4. Reflection: guided conversation and optional questionnaires (e.g. the public-domain IPIP Big Five markers) for personality.
+4. Reflection: guided conversation. (A personality questionnaire was tried and removed in 0.7: the page is camera-only.)
 
 ## Tech stack (proposed)
 
@@ -40,7 +40,7 @@ Research (Barrett et al., 2019, "Emotional Expressions Reconsidered") shows that
 - v0.1 — Local face/gaze signal dashboard with consent screen.
 - v0.2 — Voice features + multimodal timeline.
 - v0.3 — Cue interpretation with confidence and alternatives.
-- v0.4 — Reflection chat + validated personality questionnaire.
+- v0.4 — Reflection chat.
 
 ---
 
@@ -57,14 +57,14 @@ This repo is a **scaffold**: README + standard files, no implementation yet. If 
 
 **https://ai-emotion-interpreter.vercel.app** — runs entirely in the browser, in Arabic (right to left), French and English; the choice is remembered in the browser. Camera frames are analysed in the tab and dropped; nothing is recorded, stored or uploaded, and the page's Content-Security-Policy only allows requests to its own site.
 
-- **Camera cues:** after an explicit opt-in, Google's open MediaPipe Face Landmarker (Apache 2.0, served from this site) reads face movements, and `web/cues.js` turns the last 3 seconds into rough estimates of whether the face looks in pain, sad or tense, each with a level and a capped confidence. "Set my neutral face" subtracts your resting face. If a clear signal lasts, the page shows a gentle note pointing to someone you trust, your local emergency number and [findahelpline.com](https://findahelpline.com/countries/ma).
-- **IPIP-50 self-check:** the 50 public-domain statements with raw averages per factor. English uses Goldberg's items. Arabic uses the published version from Zeinoun, Daouk-Öyry, Choueiri & van de Vijver (2017, *Journal of Personality and Social Psychology* 113(3), 453–465), as posted on [ipip.ori.org](https://ipip.ori.org/ArabicBigFiveFactorMarkers2.htm); its items 3, 26 and 45 are substitutes, and items 3 and 45 are reverse-keyed. No French version of these 50 items is published, so French uses the project's own unofficial, unvalidated translation, and the page says so.
+- **Camera cues:** after an explicit opt-in, Google's open MediaPipe Face Landmarker (Apache 2.0, served from this site) reads face and eye movements, and `web/cues.js` turns them into rough estimates of whether the face looks in pain, sad or tense (last 3 seconds) or the eyes look tired (PERCLOS, last minute), each with a level and a capped confidence. The page also shows the eye pattern: gaze down, blink rate and how long the eyes were nearly closed. "Set my neutral face" subtracts your resting face. If a clear signal lasts, the page shows a gentle note pointing to someone you trust, your local emergency number and [findahelpline.com](https://findahelpline.com/countries/ma).
+- **Model:** the rules and the research behind each one are in [`src/emotion_ai/cue_model.json`](src/emotion_ai/cue_model.json); [docs/MODEL.md](docs/MODEL.md) explains them and lists the sources.
 - **Not included:** voice and body posture. This is not a diagnosis or a medical tool, facial expression is an unreliable signal of feelings, and it must not be used on people at work, at school or for surveillance.
 
-`web/cues.js` and `web/ipip.js` port the Python engine and are tested against it:
+`web/cues.js` ports the Python engine and is tested against it:
 
 ```bash
-PYTHONPATH=src python scripts/export_web_data.py   # regenerate web/data.js after editing core.py
+PYTHONPATH=src python scripts/export_web_data.py   # regenerate web/data.js after editing cue_model.json
 PYTHONPATH=src python scripts/make_fixtures.py     # regenerate tests/fixtures/web_cases.json
 npm test                                           # JS must match the Python fixtures
 ```
@@ -79,8 +79,7 @@ PYTHONPATH=src python -m unittest discover -s tests -p "test_*.py" -v
 - `ConsentContext` & `MultimodalTimeline` — Explicit informed consent gate and EU AI Act Art. 5(1)(f) guardrail blocking hiring/workplace/school/surveillance uses.
 - `FacialMeshTracker` & `AudioSpectralAnalyzer` — Blink frequency / micro-motion detector + DFT spectral pitch variance and RMS vocal energy analyzer.
 - `CueHypothesisEngine` — Observable cue hypothesis generator returning calibrated confidence and >= 2 non-emotional alternative explanations (`Barrett et al., 2019`).
-- `IPIPBigFiveQuestionnaire` — Goldberg's public-domain 50-item IPIP Big-Five Factor Markers, verbatim from [ipip.ori.org](https://ipip.ori.org/New_IPIP-50-item-scale.htm), with the official reverse keys and a reflective prompt. Scores are raw 1–5 averages with no norms.
-- `BlendshapeCueEstimator` — Rough, uncalibrated estimates of whether a face *looks* pained (Prkachin–Solomon action units), sad (EMFACS 1+4+15) or tense (4+7+24) from MediaPipe blendshapes, damped by smiling, with confidence capped at 0.78 and an optional neutral-face baseline.
+- `BlendshapeCueEstimator` — Rough, uncalibrated estimates of whether a face *looks* pained (Prkachin–Solomon action units), sad (EMFACS 1+4+15), tense (4+7+24) or tired (PERCLOS) from MediaPipe blendshapes, with the rules read from `cue_model.json`, damped by smiling, with confidence capped at 0.78 and an optional neutral-face baseline.
 
 ## 📄 License
 **Proprietary & Commercial Software License** — All Rights Reserved © 2026 Oussama Elhadji (`@Bosaj`) <[oussousselhadji@gmail.com](mailto:oussousselhadji@gmail.com)>.

@@ -1,0 +1,152 @@
+{
+  "name": "face-cue-model",
+  "version": "1.0.0",
+  "description": "Rule-based face and eye cue model for the camera page. Each estimate is the average of its terms; a term is the largest of the cues it lists. Cues are MediaPipe Face Landmarker blendshape scores (0 to 1), each standing in for a FACS action unit. The rules come from the published research in 'sources'; the thresholds are the project's own and are not calibrated on any dataset. Rough estimates, not a diagnosis.",
+  "blendshapes": {
+    "au1_inner_brow_raise": [
+      "browInnerUp"
+    ],
+    "au4_brow_lower": [
+      "browDownLeft",
+      "browDownRight"
+    ],
+    "au6_cheek_raise": [
+      "cheekSquintLeft",
+      "cheekSquintRight"
+    ],
+    "au7_lid_tighten": [
+      "eyeSquintLeft",
+      "eyeSquintRight"
+    ],
+    "au9_nose_wrinkle": [
+      "noseSneerLeft",
+      "noseSneerRight"
+    ],
+    "au10_upper_lip_raise": [
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight"
+    ],
+    "au12_smile": [
+      "mouthSmileLeft",
+      "mouthSmileRight"
+    ],
+    "au15_lip_corner_down": [
+      "mouthFrownLeft",
+      "mouthFrownRight"
+    ],
+    "au24_lip_press": [
+      "mouthPressLeft",
+      "mouthPressRight"
+    ],
+    "au43_eyes_closed": [
+      "eyeBlinkLeft",
+      "eyeBlinkRight"
+    ],
+    "gaze_down": [
+      "eyeLookDownLeft",
+      "eyeLookDownRight"
+    ],
+    "eyes_wide": [
+      "eyeWideLeft",
+      "eyeWideRight"
+    ]
+  },
+  "levels": [
+    [
+      "not seen",
+      0.0
+    ],
+    [
+      "slight",
+      0.15
+    ],
+    [
+      "clear",
+      0.35
+    ]
+  ],
+  "confidence_cap": 0.78,
+  "blink_closed": 0.5,
+  "perclos_closed": 0.8,
+  "smile": {
+    "cue": "au12_smile",
+    "damp": 0.6
+  },
+  "estimates": {
+    "pain": {
+      "terms": [
+        [
+          "au4_brow_lower"
+        ],
+        [
+          "au6_cheek_raise",
+          "au7_lid_tighten"
+        ],
+        [
+          "au9_nose_wrinkle",
+          "au10_upper_lip_raise"
+        ],
+        [
+          "au43_eyes_closed"
+        ]
+      ],
+      "smile_damped": true,
+      "help_trigger": true,
+      "source": "prkachin_solomon_2008",
+      "basis": "PSPI = AU4 + max(AU6, AU7) + max(AU9, AU10) + AU43, rescaled to 0..1."
+    },
+    "sad": {
+      "terms": [
+        [
+          "au1_inner_brow_raise"
+        ],
+        [
+          "au4_brow_lower"
+        ],
+        [
+          "au15_lip_corner_down"
+        ]
+      ],
+      "smile_damped": true,
+      "help_trigger": true,
+      "source": "ekman_friesen_hager_2002",
+      "basis": "EMFACS sadness prototype AU1 + AU4 + AU15."
+    },
+    "tense": {
+      "terms": [
+        [
+          "au4_brow_lower"
+        ],
+        [
+          "au7_lid_tighten"
+        ],
+        [
+          "au24_lip_press"
+        ]
+      ],
+      "smile_damped": true,
+      "help_trigger": true,
+      "source": "ekman_friesen_hager_2002",
+      "basis": "Brow lowering, lid tightening and lip pressing (AU4 + AU7 + AU24): the EMFACS anger prototype (AU4 + 5 + 7 + 23/24) without the upper-lid raise."
+    },
+    "tired": {
+      "terms": [
+        [
+          "perclos"
+        ]
+      ],
+      "smile_damped": false,
+      "help_trigger": false,
+      "source": "fhwa_perclos_1998",
+      "basis": "PERCLOS: share of time the eyes are at least 80% closed, measured over the last minute."
+    }
+  },
+  "sources": {
+    "prkachin_solomon_2008": "Prkachin, K. M., & Solomon, P. E. (2008). The structure, reliability and validity of pain expression: Evidence from patients with shoulder pain. Pain, 139(2), 267-274.",
+    "ekman_friesen_hager_2002": "Ekman, P., Friesen, W. V., & Hager, J. C. (2002). Facial Action Coding System: The Manual and Investigator's Guide (EMFACS prototypes). Salt Lake City: Research Nexus.",
+    "fhwa_perclos_1998": "Federal Highway Administration (1998). PERCLOS: A valid psychophysiological measure of alertness as assessed by psychomotor vigilance. Tech Brief FHWA-MCRT-98-006.",
+    "bentivoglio_1997": "Bentivoglio, A. R., et al. (1997). Analysis of blink rate patterns in normal subjects. Movement Disorders, 12(6), 1028-1034. Blink rate is higher at rest than while reading, so it is shown as a pattern, not scored.",
+    "barrett_2019": "Barrett, L. F., Adolphs, R., Marsella, S., Martinez, A. M., & Pollak, S. D. (2019). Emotional expressions reconsidered: Challenges to inferring emotion from human facial movements. Psychological Science in the Public Interest, 20(1), 1-68.",
+    "mediapipe": "Google MediaPipe Face Landmarker (Apache 2.0): 52 blendshape scores per frame, run in the browser."
+  }
+}
